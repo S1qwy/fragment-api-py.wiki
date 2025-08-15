@@ -4,29 +4,29 @@
 
 1. [Введение](#введение)
 
-1. [Установка](https:/github.com/S1qwy/fragment-api-py/wiki)
+1. [Установка](#установка)
 
-1. [Быстрый старт](https:/github.com/S1qwy/fragment-api-py/wiki)
+1. [Быстрый старт](#быстрый-старт)
 
-1. [Классы и методы](https:/github.com/S1qwy/fragment-api-py/wiki)
+1. [Классы и методы](#классы-и-методы)
 
-    * [FragmentAPI](https:/github.com/S1qwy/fragment-api-py/wiki)
+    * [FragmentAPI](#fragmentapi-основной-класс)
   
-    * [FragmentAuth](https:/github.com/S1qwy/fragment-api-py/wiki)
+    * [FragmentAuth](#fragmentauth-аутенфикация)
 
-    * [FragmentGeneral](https:/github.com/S1qwy/fragment-api-py/wiki)
+    * [FragmentGeneral](#fragmentgeneral-общие-методы)
 
-    * [FragmentPremium](https:/github.com/S1qwy/fragment-api-py/wiki)
+    * [FragmentPremium](#fragmentpremium-премиум-подписки)
 
-    * [FragmentStars](https:/github.com/S1qwy/fragment-api-py/wiki)
+    * [FragmentStars](#fragmentstars-телеграм-stars)
 
-    * [FragmentTON](https:/github.com/S1qwy/fragment-api-py/wiki)
+    * [FragmentTON](#fragmentton-ton-переводы)
 
-1. [Примеры использования](https:/github.com/S1qwy/fragment-api-py/wiki)
+1. [Примеры использования](#примеры-использования)
 
-1. [Обработка ошибок](https:/github.com/S1qwy/fragment-api-py/wiki)
+1. [Обработка ошибок](#обработка-ошибок)
 
-1. [FAQ](https:/github.com/S1qwy/fragment-api-py/wiki)
+1. [FAQ](#faq)
 
 ## Введение
 
