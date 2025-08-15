@@ -78,19 +78,19 @@ api = FragmentAPI(api_url="https://fragment-api.net")
 
 Методы:
 
-* **auth()** → FragmentAuth - возвращает экземпляр для аутентификации
+* `auth() → FragmentAuth` - возвращает экземпляр для аутентификации
 
-* **general()** → FragmentGeneral - общие методы API
+* `general() → FragmentGeneral` - общие методы API
 
-* **premium()** → FragmentPremium - работа с Premium
+* `premium() → FragmentPremium` - работа с Premium
 
-* **stars()** → FragmentStars - работа с Stars
+* `stars() → FragmentStars` - работа с Stars
 
-* **ton()** → FragmentTON - работа с TON
+* `ton() → FragmentTON` - работа с TON
 
-* **save_session(filename="fragment_session.json")** - сохраняет текущую сессию
+* `save_session(filename="fragment_session.json")` - сохраняет текущую сессию
 
-* **load_session(filename="fragment_session.json")** - загружает сессию
+* `load_session(filename="fragment_session.json")` - загружает сессию
 
 ### FragmentAuth (Аутентификация)
 
@@ -100,7 +100,7 @@ auth = api.auth()
 
 Методы:
 
-* **create_auth_key(fragment_cookies: str, seed: str) → FragmentSession** - создает ключ авторизации
+* `create_auth_key(fragment_cookies: str, seed: str) → FragmentSession` - создает ключ авторизации
 
 ### FragmentGeneral (Общие методы)
 
@@ -110,13 +110,13 @@ general = api.general()
 
 Методы:
 
-* **ping()** → dict - проверка доступности сервера
+* `ping() → dict` - проверка доступности сервера
 
-* **get_balance(auth_key: str = None)** → dict - получение баланса
+* `get_balance(auth_key: str = None) → dict` - получение баланса
 
-* **get_user_info(username: str, auth_key: str = None)** → dict - информация о пользователе
+* `get_user_info(username: str, auth_key: str = None) → dict` - информация о пользователе
 
-* **get_orders(auth_key: str = None, limit: int = 10, offset: int = 0)** → dict - список заказов
+* `get_orders(auth_key: str = None, limit: int = 10, offset: int = 0) → dict` - список заказов
 
 ### FragmentPremium (Премиум подписки)
 
@@ -126,11 +126,11 @@ premium = api.premium()
 
 Методы:
 
-* **create_premium_order(username: str, duration: int, auth_key: str = None, show_sender: bool = False)** → dict
+* `create_premium_order(username: str, duration: int, auth_key: str = None, show_sender: bool = False) → dict`
 
-* **pay_premium_order(order_uuid: str, cost: float, auth_key: str = None, wallet_type: str = None)** → dict
+* `pay_premium_order(order_uuid: str, cost: float, auth_key: str = None, wallet_type: str = None) → dict`
 
-* **check_premium_order(uuid: str)** → dict
+* `check_premium_order(uuid: str) → dict`
 
 ### FragmentStars (Телеграм Stars)
 
@@ -140,11 +140,11 @@ stars = api.stars()
 
 Методы:
 
-* **create_stars_order(username: str, amount: int, auth_key: str = None, show_sender: bool = True)** → dict
+* `create_stars_order(username: str, amount: int, auth_key: str = None, show_sender: bool = True) → dict`
 
-* **pay_stars_order(order_uuid: str, cost: float, auth_key: str = None, wallet_type: str = None)** → dict
+* `pay_stars_order(order_uuid: str, cost: float, auth_key: str = None, wallet_type: str = None) → dict`
 
-* **check_stars_order(uuid: str)** → dict
+* `check_stars_order(uuid: str) → dict`
 
 ### FragmentTON (TON переводы)
 
@@ -154,11 +154,11 @@ ton = api.ton()
 
 Методы:
 
-* **create_ton_order(username: str, amount: int, auth_key: str = None, show_sender: bool = True)** → dict
+* `create_ton_order(username: str, amount: int, auth_key: str = None, show_sender: bool = True) → dict`
 
-* **pay_ton_order(order_uuid: str, cost: float, auth_key: str = None, wallet_type: str = None)** → dict
+* `pay_ton_order(order_uuid: str, cost: float, auth_key: str = None, wallet_type: str = None) → dict`
 
-* **check_ton_order(uuid: str)** → dict
+* `check_ton_order(uuid: str) → dict`
 
 ## Примеры использования
 
@@ -204,13 +204,13 @@ except FragmentAPIError as e:
 
 Основные типы ошибок:
 
-* **FragmentAuthError** - ошибки аутентификации
+* `FragmentAuthError` - ошибки аутентификации
 
-* **FragmentOrderError** - ошибки заказов
+* `FragmentOrderError` - ошибки заказов
 
-* **FragmentPaymentError** - ошибки оплаты
+* `FragmentPaymentError` - ошибки оплаты
 
-* **FragmentNetworkError** - сетевые ошибки
+* `FragmentNetworkError` - сетевые ошибки
 
 ## FAQ
 
