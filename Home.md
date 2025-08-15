@@ -88,6 +88,12 @@ api = FragmentAPI(api_url="https://fragment-api.net")
 
 * `ton() → FragmentTON` - работа с TON
 
+* `premium_nokyc() → FragmentPremiumNoKYC` - работа с Premium No-KYC
+
+* `stars_nokyc() → FragmentStarsNoKYC` - работа с Stars No-KYC
+
+* `ton_nokyc() → FragmentTONNoKYC` - работа с TON No-KYC
+
 * `save_session(filename="fragment_session.json")` - сохраняет текущую сессию
 
 * `load_session(filename="fragment_session.json")` - загружает сессию
@@ -160,6 +166,47 @@ ton = api.ton()
 
 * `check_ton_order(uuid: str) → dict`
 
+### FragmentPremiumNoKYC (Премиум без KYC)
+
+```python
+premium_nokyc = api.premium_nokyc()
+```
+
+Методы:
+
+* `create_premium_order(username: str, duration: int) → dict`
+
+* `pay_premium_order(order_uuid: str, cost: float, auth_key: str = None, wallet_type: str = None) → dict`
+
+* `check_premium_order(uuid: str) → dict`
+
+### FragmentStarsNoKYC (Stars без KYC)
+
+```python
+stars_nokyc = api.stars_nokyc()
+
+Методы:
+
+* `create_stars_order(username: str, amount: int) → dict`
+
+* `pay_stars_order(order_uuid: str, cost: float, auth_key: str = None, wallet_type: str = None) → dict`
+
+* `check_stars_order(uuid: str) → dict`
+
+### FragmentTONNoKYC (TON переводы без KYC)
+
+```python
+ton_nokyc = api.ton_nokyc()
+```
+
+Методы:
+
+* `create_ton_order(username: str, amount: int) → dict`
+
+* `pay_ton_order(order_uuid: str, cost: float, auth_key: str = None, wallet_type: str = None) → dict`
+
+* `check_ton_order(uuid: str) → dict`
+
 ## Примеры использования
 
 ### Покупка Telegram Premium
@@ -187,6 +234,22 @@ ton = api.ton()
 order = ton.create_ton_order("@username", 5)  # 5 TON
 payment = ton.pay_ton_order(order["order_id"], order["cost"])
 print(f"TON отправлены: {payment['success']}")
+```
+
+## No-KYC
+
+```python
+# Premium без KYC
+order = api.premium_nokyc().create_premium_order("@durov", 12)
+status = api.premium_nokyc().check_premium_order(order["order_id"])
+
+# Stars без KYC
+order = api.stars_nokyc().create_stars_order("@telegram", 100)
+payment = api.stars_nokyc().pay_stars_order(order["order_id"], order["cost"])
+
+# TON без KYC
+order = api.ton_nokyc().create_ton_order("@username", 5)
+status = api.ton_nokyc().check_ton_order(order["order_id"])
 ```
 
 ## Обработка ошибок
