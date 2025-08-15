@@ -12,7 +12,7 @@
 
     * [FragmentAPI](#fragmentapi-основной-класс)
   
-    * [FragmentAuth](#fragmentauth-аутенфикация)
+    * [FragmentAuth](#fragmentauth-аутентификация)
 
     * [FragmentGeneral](#fragmentgeneral-общие-методы)
 
