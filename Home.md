@@ -184,7 +184,7 @@ premium_nokyc = api.premium_nokyc()
 
 ```python
 stars_nokyc = api.stars_nokyc()
-
+```
 Методы:
 
 * `create_stars_order(username: str, amount: int) → dict`
