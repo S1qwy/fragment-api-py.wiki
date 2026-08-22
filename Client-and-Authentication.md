@@ -1,5 +1,3 @@
-# Client Configuration & Authentication
-
 ## FragmentClient Constructor
 
 ```python
