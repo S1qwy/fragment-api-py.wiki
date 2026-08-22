@@ -1,4 +1,3 @@
-## Exception Hierarchy
 ```text
 FragmentError (base)
 ├── ClientError (ConfigurationError, CookieError)
