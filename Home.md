@@ -1,47 +1,119 @@
-# Fragment API Python SDK
+<p align="center">
+  <img src="https://fragment.com/img/fragment_icon.svg" width="80" alt="Fragment">
+</p>
 
-Complete reference for **fragment-api-py v11.0.0**.
+<h1 align="center">Fragment API Python</h1>
 
-## Installation & Requirements
+<p align="center">
+  <strong>Documentation / 13.0.0</strong><br>
+  Authentication, payments, marketplace data, and account operations.
+</p>
 
-```bash
-pip install fragment-api-py
+<p align="center">
+  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-13.0.0-0098EA?style=flat-square" alt="SDK 13.0.0"></a>
+  <a href="https://github.com/S1qwy/fragment-api-py/tree/main/examples"><img src="https://img.shields.io/badge/Examples-Source-182C44?style=flat-square" alt="Example source"></a>
+</p>
 
-```
+---
 
-| Requirement | Details |
-| --- | --- |
-| Python | 3.10 or higher |
-| TON wallet seed phrase | 12, 18, or 24 words |
-| Fragment cookies | `stel_ssid`, `stel_dt`, `stel_token` (minimum); `stel_ton_token` (for wallet operations) |
-| API key | Tonconsole or Toncenter key (required for wallet/transaction operations) |
+## Find your starting point
 
-Get a free Tonconsole API key at [tonconsole.com](https://tonconsole.com/).
+| Step | Read | Outcome |
+|:--|:--|:--|
+| **01 / Configure** | [Client and Authentication](Client-and-Authentication) | Choose a session, payer, and persistence strategy |
+| **02 / Integrate** | [Purchases and Giveaways](Purchases-and-Giveaways) | Understand invoices and payment states |
+| **03 / Discover** | [Marketplace and Search](Marketplace-and-Search) | Search assets and consume pagination |
+| **04 / Operate** | [Asset Management](Asset-Management) | Manage user-owned assets and sessions |
+| **05 / Observe** | [Data Models](Data-Models) · [Exceptions and Limits](Exceptions-and-Limits) | Interpret results without guessing |
+| **06 / Run** | [Examples](Examples) | Select an executable workflow |
 
-## Operating Modes
+## Install
 
-The library supports three operating modes depending on which parameters you provide:
+Install `fragment-api-py` from PyPI with `pip install fragment-api-py`.
 
-| Mode | Required Parameters | Available Operations |
-| --- | --- | --- |
-| **Full mode** | `cookies` (with `stel_ton_token`) + `seed` + `api_key` | All operations: purchases, giveaways, bids, wallet, NFT, withdrawals, gateway, offers |
-| **EVM-only mode** | `cookies` (without `stel_ton_token`) | EVM payment methods, read-only search/info methods |
-| **Read-only mode** | `cookies` only (no `seed`) | Search, item info, price queries |
+Python **3.10+** is required.
 
-## Payment Methods
+Optional extras are `redis`, `qr`, and `dev`. For example, `pip install "fragment-api-py[redis,qr]"` adds Redis storage and terminal QR rendering.
 
-| Method String | Chain | Token | Behavior |
-| --- | --- | --- | --- |
-| `"gram"` / `"ton"` | TON (Gram) | GRAM | Automatic on-chain transaction. |
-| `"usdt_gram"` / `"usdt_ton"` | TON (Gram) | USDT | Automatic on-chain USDT transfer. |
-| `"usdt_eth"` | Ethereum | USDT | Returns `EvmPaymentResult` with invoice details. |
-| `"usdt_pol"` | Polygon | USDT | Returns `EvmPaymentResult` with invoice details. |
-| `"usdc_eth"` | Ethereum | USDC | Returns `EvmPaymentResult` with invoice details. |
-| `"usdc_base"` | BASE | USDC | Returns `EvmPaymentResult` with invoice details. |
-| `"usdc_pol"` | Polygon | USDC | Returns `EvmPaymentResult` with invoice details. |
+## Two authentication modes
 
-## Support & License
+### Cookie session
 
-* **Reporting Issues:** Create an [Issue](https://github.com/s1qwy/fragment-api-py/issues) or message in the [Telegram chat](https://t.me/fragment_api_py).
-* **Support the Project (TON):** `UQBsyxZvyQxDwAeOxoaWwO2HJoAmCKUoJlS_OpLzWHD9i2Xj`
-* **License:** MIT — free for commercial and personal use.
+Supply your own Fragment cookies.
+
+This mode permits account-scoped operations, subject to Fragment authorization. Configure a payer separately when an operation requires an on-chain payment.
+
+Minimum cookie keys: `stel_ssid`, `stel_dt`, and `stel_token`.
+
+Automatic account-mode TON payments also require `stel_ton_token`.
+
+### Restricted wallet authentication
+
+Omit cookies to select `wallet_auth`.
+
+The SDK authenticates a restricted Fragment session using a shared V5R1 wallet proof. The configured payer seed remains separate.
+
+Allowed workflows include recipient search, price queries, marketplace reads, and supported purchase requests. Profile, private history, asset management, sessions, anonymous-number account operations, and withdrawals are blocked.
+
+> [!IMPORTANT]
+> `wallet_auth` is a capability restriction, not a promise of verification-free access.
+> Fragment may still require identity verification.
+> `nokyc_mode` remains only a compatibility alias.
+
+## Payment execution is a separate choice
+
+| Configuration | Outcome |
+|:--|:--|
+| Payer seed and provider key | Automatic TON broadcasting where supported |
+| Sender account or derivable payer account, without automatic payment credentials | Unsigned TON preparation |
+| EVM method | External EVM invoice |
+
+For external signing, supply the real signer's TON Connect account. Do not use the shared authentication wallet as your payment identity.
+
+## Payment methods
+
+| Methods | Network | Asset |
+|:--|:--|:--|
+| `ton`, `gram` | TON | TON |
+| `usdt_ton`, `usdt_gram` | TON | USDT |
+| `usdt_eth` | Ethereum | USDT |
+| `usdt_pol` | Polygon | USDT |
+| `usdc_eth` | Ethereum | USDC |
+| `usdc_base` | Base | USDC |
+| `usdc_pol` | Polygon | USDC |
+
+EVM methods return invoices. The SDK does not broadcast EVM transactions.
+
+## Migrating to 13.0.0
+
+| Previous behavior or assumption | Version 13 |
+|:--|:--|
+| MarketApp fallback | Removed; restricted wallet-proof authentication replaces it |
+| `marketapp_token` | Removed from the constructor |
+| `MarketAppAPIError` | Removed |
+| “No KYC” as a guarantee | Not provided |
+| Batch means one transaction | Each invoice is processed separately |
+| Sent means delivered | Check fulfillment fields |
+| Confirmation from seqno or balance changes | Not used as proof of this invoice |
+| Highload version `HIGHLOAD_V3` | Use `HighloadV3R1` |
+| Sender can always be changed after preparation | Preserve the requested sender identity |
+| All USDT lookup failures mean zero balance | An unavailable balance can be `None` |
+| Float and boolean quantities are accepted | Integer inputs are strict |
+| Shared session can manage an account | Account operations are blocked |
+
+Supported compatibility names include `ConfigError`, `topup_gram`, `topup_ton`, `gram` payment aliases, `ton_price`, `ton_rate`, and `NoKycBatchResult`.
+
+## Security and operational boundaries
+
+- Never store funds in the shared authentication wallet.
+- Do not print mnemonics, cookies, OAuth tokens, login codes, or signed BOCs.
+- Session storage is not an encrypted secret vault.
+- Reconcile uncertain broadcasts instead of creating replacement payments.
+- A client lock does not coordinate multiple processes.
+- Server behavior and HTML can change without an SDK release.
+
+This is an unofficial project, not an official Fragment or Telegram API.
+
+---
+
+[Repository](https://github.com/S1qwy/fragment-api-py) · [Examples](Examples) · [Issues](https://github.com/S1qwy/fragment-api-py/issues) · [Telegram](https://t.me/fragment_api_lib)
