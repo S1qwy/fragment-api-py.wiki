@@ -1,23 +1,155 @@
-```text
-FragmentError (base)
-├── ClientError (ConfigurationError, CookieError)
-├── FragmentAPIError
-│   ├── FragmentPageError / UserNotFoundError / AlreadySubscribedError
-│   ├── AnonymousNumberError / ParseError / VerificationError
-│   └── TransactionError (ConfirmationTimeout, SeqnoError)
-└── OperationError (WalletError, SessionStorageError, RetryExhaustedError, UnexpectedError)
+# Exceptions and Limits
 
-```
+**13.0.0 / Reliability**
 
-## Constants & Limits
+[Home](Home) / Exceptions and Limits / [Examples](Examples)
 
-| Constant | Value | Description |
-| --- | --- | --- |
-| `STARS_PURCHASE_MIN / MAX` | `50` / `10,000,000` | Limits for Stars purchase. |
-| `GRAM_TOPUP_MIN / MAX` | `1` / `1,000,000,000` | Limits for Ads top-up. |
-| `PREMIUM_MONTHS_VALID` | `{3, 6, 12}` | Allowed Premium durations. |
-| `STARS_GIVEAWAY_MIN / MAX` | `500` / `1,000,000` | Stars per giveaway winner. |
-| `PREMIUM_WINNERS_MIN / MAX` | `1` / `24,000` | Giveaway winners limit. |
-| `MIN_GRAM_BALANCE` | `0.01` | Minimum GRAM reserved for gas. |
-| `DEFAULT_TIMEOUT` | `30.0` | HTTP timeout in seconds. |
-| `WALLET_MAX_MESSAGES["V5R1"]` | `255` | Max messages per TX for V5R1. |
+---
+
+## First rule: distinguish failure from uncertainty
+
+A rejected input, an unpaid prepared invoice, an uncertain broadcast, and a fulfillment timeout are different outcomes.
+
+> [!WARNING]
+> Never treat every exception as permission to send another payment.
+> A transaction may have been submitted before the connection failed.
+
+## Exception reference
+
+All library exceptions inherit from `FragmentError`.
+
+| Exception | Base | Meaning |
+|:--|:--|:--|
+| `ClientError` | `FragmentError` | Client configuration category |
+| `ConfigurationError` | `ClientError` | Invalid inputs or unavailable capabilities |
+| `CookieError` | `ClientError` | Missing or invalid session cookies |
+| `FragmentAPIError` | `FragmentError` | Fragment application failure |
+| `FragmentPageError` | `FragmentAPIError` | HTTP/page/hash failure |
+| `UserNotFoundError` | `FragmentAPIError` | Recipient resolution failure |
+| `ChannelNotFoundError` | `UserNotFoundError` | Channel compatibility specialization |
+| `AlreadySubscribedError` | `FragmentAPIError` | Recipient already has Premium |
+| `AnonymousNumberError` | `FragmentAPIError` | Number operation failure |
+| `PaidMessageLimitError` | `FragmentAPIError` | Recipient minimum Stars requirement |
+| `VerificationError` | `FragmentAPIError` | Fragment requires verification |
+| `ParseError` | `FragmentAPIError` | Unexpected response or payload format |
+| `TransactionError` | `FragmentAPIError` | Preparation or transaction failure |
+| `BroadcastUncertainError` | `TransactionError` | Broadcast outcome cannot be established |
+| `ConfirmationTimeout` | `TransactionError` | Public compatibility timeout exception |
+| `SeqnoError` | `TransactionError` | Public compatibility sequence exception |
+| `OperationError` | `FragmentError` | Non-Fragment operation category |
+| `WalletError` | `OperationError` | Wallet derivation, balance, or provider failure |
+| `SessionStorageError` | `OperationError` | Persistence failure |
+| `RetryExhaustedError` | `OperationError` | Opt-in classified retries exhausted |
+| `UnexpectedError` | `OperationError` | Public unexpected-error category |
+
+`ConfigError` is an alias for `ConfigurationError`.
+
+`MarketAppAPIError` is not part of version 13.
+
+## Confirmation errors are often returned, not raised
+
+The purchase confirmation path records failures in `confirmation_error` and returns an unconfirmed receipt.
+
+Do not rely exclusively on catching `ConfirmationTimeout`.
+
+For a returned purchase result:
+
+1. Record the request and broadcast identifier.
+2. Inspect `confirmed`.
+3. Inspect `confirmation_error`.
+4. Reconcile before deciding whether any further payment is appropriate.
+
+## Transport behavior
+
+- One reusable Fragment HTTP session per client.
+- API hashes are cached by page.
+- An explicit `Bad request` response triggers one hash-refresh retry in the client-owned transport.
+- Arbitrary POST network failures are not automatically replayed.
+- Authenticated page URLs are restricted to HTTPS `fragment.com`.
+- Redirects are not silently followed by the Fragment transport.
+- The raw `call` method returns application error dictionaries; higher-level methods usually normalize them into exceptions.
+
+The legacy standalone `post_fragment_api` helper has a separate recovery path. Prefer the client-owned transport for normal integration.
+
+## Retry policy
+
+`with_retry` is opt-in and retries only exceptions accepted by the caller's `retry_if` function.
+
+Use it for operations you have established to be idempotent. Do not apply a generic retry decorator to purchases, bids, transfers, or withdrawal confirmations.
+
+## Input limits
+
+| Input | Limit |
+|:--|:--|
+| Stars purchase | 50–10,000,000 |
+| Premium duration | 3, 6, or 12 months |
+| Ads native top-up | 1–1,000,000,000 whole TON |
+| Premium giveaway winners | 1–24,000 |
+| Stars giveaway package | An allowed package between 500 and 1,000,000 total Stars |
+| Stars giveaway winners | 1–`min(amount // 100, 10_000)` |
+| Bid or offer | 1–1,000,000,000,000 whole TON |
+| Gateway credits | 1–1,000,000,000,000 |
+| Gift numeric offset | 0–2⁶³−1 |
+| Asset type | 1, 3, or 5 |
+
+Strict integer validation rejects booleans, floats, and numeric strings.
+
+## Stars giveaway packages
+
+500 · 1,000 · 1,500 · 2,500 · 5,000 · 10,000 · 25,000 · 35,000 · 50,000 · 100,000 · 150,000 · 500,000 · 1,000,000
+
+The package amount is the total, not the per-winner amount.
+
+## Wallet limits
+
+| Contract | Maximum configured messages |
+|:--|--:|
+| V4R2 | 4 |
+| V5R1 | 255 |
+| HighloadV2 | 254 |
+| HighloadV3R1 | 254 |
+
+Every outgoing message counts, including the separate native fee message.
+
+An invoice exceeding the wallet limit is rejected rather than split.
+
+## Timing and balance defaults
+
+| Setting | Default |
+|:--|:--|
+| Fragment HTTP timeout | 30 seconds |
+| Interactive Telegram authentication deadline | 180 seconds |
+| API hash cache lifetime | 120 seconds |
+| Purchase confirmation polling interval | 2 seconds |
+| Purchase confirmation polling window | 60 seconds |
+| Native gas reserve | 50,000,000 nanotons / 0.05 TON |
+| Native base unit | 1,000,000,000 nanotons per TON |
+
+The confirmation window applies to polling. The initial confirmation submission has its own HTTP timing and can add to total elapsed time.
+
+`CONFIRMATION_MAX_ATTEMPTS` exists as a constant, but the current purchase poller is deadline-based.
+
+## Reporting a bug
+
+Include:
+
+- SDK and dependency versions.
+- Python version.
+- The method and sanitized arguments.
+- Exception type or result state.
+- Sanitized response structure or HTML fragment.
+- Expected and actual parsed values.
+
+Do not include:
+
+- Mnemonics or private keys.
+- Cookies or OAuth tokens.
+- Login codes.
+- Signed BOCs.
+- Unredacted private account history.
+
+For a payment issue, do not repeat the payment merely to generate another log.
+
+---
+
+[Issue tracker](https://github.com/S1qwy/fragment-api-py/issues) · [Error-handling example](https://github.com/S1qwy/fragment-api-py/blob/main/examples/error_handling.py) · [Payment lifecycle](Purchases-and-Giveaways)

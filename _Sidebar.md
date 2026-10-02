@@ -1,13 +1,34 @@
-### 📚 Fragment API SDK
+### Fragment API Python
 
-*   [🏠 Home](Home)
-*   [⚙️ Configuration & Auth](Client-and-Authentication)
-*   [🛒 Purchases & Giveaways](Purchases-and-Giveaways)
-*   [🔍 Marketplace & Search](Marketplace-and-Search)
-*   [💼 Asset Management](Asset-Management)
-*   [📦 Data Types & Models](Data-Models)
-*   [⚠️ Exceptions & Limits](Exceptions-and-Limits)
-*   [💻 Code Examples](Examples)
+**Documentation / 13.0.0**
 
 ---
-*Maintained by [@s1qwy](https://github.com/s1qwy)*
+
+**START**
+
+- [Overview](Home)
+- [Client and Authentication](Client-and-Authentication)
+
+**WORKFLOWS**
+
+- [Purchases and Giveaways](Purchases-and-Giveaways)
+- [Marketplace and Search](Marketplace-and-Search)
+- [Asset Management](Asset-Management)
+
+**REFERENCE**
+
+- [Data Models](Data-Models)
+- [Exceptions and Limits](Exceptions-and-Limits)
+
+**IMPLEMENTATION**
+
+- [Example Guide](Examples)
+- [Example Source](https://github.com/S1qwy/fragment-api-py/tree/main/examples)
+- [Repository](https://github.com/S1qwy/fragment-api-py)
+
+---
+
+[Report an issue](https://github.com/S1qwy/fragment-api-py/issues)  
+[Telegram](https://t.me/fragment_api_lib)
+
+Maintained by [S1qwy](https://github.com/S1qwy)
