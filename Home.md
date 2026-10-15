@@ -11,10 +11,13 @@
 
 <p align="center">
   <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-13.0.0-0098EA?style=flat-square" alt="SDK 13.0.0"></a>
-  <a href="https://github.com/S1qwy/fragment-api-py/tree/main/examples"><img src="https://img.shields.io/badge/Examples-Source-182C44?style=flat-square" alt="Example source"></a>
+  <a href="https://github.com/S1qwy/fragment-api-py/tree/dev/examples"><img src="https://img.shields.io/badge/Examples-Source-182C44?style=flat-square" alt="Example source"></a>
 </p>
 
 ---
+
+> [!NOTE]
+> Payment batches, durable recovery, and process coordination below describe the current `dev` branch, not a newly published PyPI release.
 
 ## Find your starting point
 
@@ -22,6 +25,7 @@
 |:--|:--|:--|
 | **01 / Configure** | [Client and Authentication](Client-and-Authentication) | Choose a session, payer, and persistence strategy |
 | **02 / Integrate** | [Purchases and Giveaways](Purchases-and-Giveaways) | Understand invoices and payment states |
+| **02a / Recover** | [Payment Batches and Recovery](Payment-Batches-and-Recovery) | Submit one wallet message and recover interrupted payments |
 | **03 / Discover** | [Marketplace and Search](Marketplace-and-Search) | Search assets and consume pagination |
 | **04 / Operate** | [Asset Management](Asset-Management) | Manage user-owned assets and sessions |
 | **05 / Observe** | [Data Models](Data-Models) · [Exceptions and Limits](Exceptions-and-Limits) | Interpret results without guessing |
@@ -92,7 +96,7 @@ EVM methods return invoices. The SDK does not broadcast EVM transactions.
 | `marketapp_token` | Removed from the constructor |
 | `MarketAppAPIError` | Removed |
 | “No KYC” as a guarantee | Not provided |
-| Batch means one transaction | Each invoice is processed separately |
+| Batch means one transaction | On `dev`, one combined wallet submission; fulfillment remains per invoice |
 | Sent means delivered | Check fulfillment fields |
 | Confirmation from seqno or balance changes | Not used as proof of this invoice |
 | Highload version `HIGHLOAD_V3` | Use `HighloadV3R1` |
@@ -103,13 +107,24 @@ EVM methods return invoices. The SDK does not broadcast EVM transactions.
 
 Supported compatibility names include `ConfigError`, `topup_gram`, `topup_ton`, `gram` payment aliases, `ton_price`, `ton_rate`, and `NoKycBatchResult`.
 
+## Changes on dev
+
+- Batches validate and prepare all invoices before a single wallet submission; capacity/preparation failures send nothing.
+- Native fees use `FEE_BASIS_POINTS / 100` percent (`150` means 1.5%), independently of network fees.
+- A signed BOC and invoice contexts are journaled before automatic broadcast.
+- `get_payment`, `list_payments`, `reconcile_payment`, and evidence-based `resolve_payment` support recovery without automatic repayment.
+- TON preparation requires a real payer seed or complete `sender_account`; the shared auth wallet is never a payer.
+- Fulfillment requires a completion response matching the invoice id; uncorrelated page state stays unconfirmed.
+
+See [Payment Batches and Recovery](Payment-Batches-and-Recovery) for the execution contract and deployment requirements.
+
 ## Security and operational boundaries
 
 - Never store funds in the shared authentication wallet.
 - Do not print mnemonics, cookies, OAuth tokens, login codes, or signed BOCs.
 - Session storage is not an encrypted secret vault.
 - Reconcile uncertain broadcasts instead of creating replacement payments.
-- A client lock does not coordinate multiple processes.
+- On `dev`, OS wallet locks coordinate local clients/processes sharing the same home and journal. Multiple hosts need shared storage and a distributed lock factory.
 - Server behavior and HTML can change without an SDK release.
 
 This is an unofficial project, not an official Fragment or Telegram API.

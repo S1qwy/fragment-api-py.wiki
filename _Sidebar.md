@@ -1,6 +1,6 @@
 ### Fragment API Python
 
-**Documentation / 13.0.0**
+**Documentation / dev**
 
 ---
 
@@ -12,6 +12,7 @@
 **WORKFLOWS**
 
 - [Purchases and Giveaways](Purchases-and-Giveaways)
+- [Payment Batches and Recovery](Payment-Batches-and-Recovery)
 - [Marketplace and Search](Marketplace-and-Search)
 - [Asset Management](Asset-Management)
 
@@ -23,7 +24,7 @@
 **IMPLEMENTATION**
 
 - [Example Guide](Examples)
-- [Example Source](https://github.com/S1qwy/fragment-api-py/tree/main/examples)
+- [Example Source](https://github.com/S1qwy/fragment-api-py/tree/dev/examples)
 - [Repository](https://github.com/S1qwy/fragment-api-py)
 
 ---

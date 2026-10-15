@@ -1,6 +1,6 @@
 # Exceptions and Limits
 
-**13.0.0 / Reliability**
+**Reliability / current dev branch**
 
 [Home](Home) / Exceptions and Limits / [Examples](Examples)
 
@@ -45,6 +45,18 @@ All library exceptions inherit from `FragmentError`.
 `ConfigError` is an alias for `ConfigurationError`.
 
 `MarketAppAPIError` is not part of version 13.
+
+## Broadcast uncertainty and recovery
+
+`BroadcastUncertainError` exposes `operation_id` and `attempted`. A blocked duplicate/preflight has `attempted=False` and points to the earlier recorded operation. A failed provider send has `attempted=True`. For batches, attempted uncertainty becomes per-item `unknown` outcomes with the operation id; a blocked preflight still raises.
+
+`get_payment(operation_id)` returns a `PaymentRecord` or `None`; `list_payments(sender_address=None)` lists records. `reconcile_payment(operation_id)` reports the original BOC and resumes invoice confirmation without sending another blockchain payment. Use the original Fragment session. Uncorrelated page completion cannot resolve an uncertain invoice.
+
+`resolve_payment(operation_id, outcome="settled" | "not_broadcast", evidence=...)` records an independently verified operator result. Evidence must be nonempty, and the API does not verify it. `settled` does not claim fulfillment. `not_broadcast` requires verified absence AND expiration. Already fulfilled records cannot be reclassified.
+
+`asyncio.CancelledError` still propagates. Inspect the journal after cancelling a send; do not automatically start another purchase. A journal failure before send prevents broadcast; a failure persisting a returned receipt can leave the pre-send record at `sending`.
+
+See [Payment Batches and Recovery](Payment-Batches-and-Recovery).
 
 ## Confirmation errors are often returned, not raised
 
@@ -107,11 +119,12 @@ The package amount is the total, not the per-winner amount.
 | V4R2 | 4 |
 | V5R1 | 255 |
 | HighloadV2 | 254 |
-| HighloadV3R1 | 254 |
+| HighloadV3R1 | 64,516 |
+| WalletTg | 255 |
 
 Every outgoing message counts, including the separate native fee message.
 
-An invoice exceeding the wallet limit is rejected rather than split.
+An invoice or combined batch exceeding the wallet limit is rejected before broadcast rather than split. Batches use one summed native fee message and one configured gas reserve. An ordinary-wallet seqno observation timeout prevents subsequent sends until recovery/operator resolution; sequence advancement is not fulfillment proof.
 
 ## Timing and balance defaults
 
@@ -152,4 +165,4 @@ For a payment issue, do not repeat the payment merely to generate another log.
 
 ---
 
-[Issue tracker](https://github.com/S1qwy/fragment-api-py/issues) · [Error-handling example](https://github.com/S1qwy/fragment-api-py/blob/main/examples/error_handling.py) · [Payment lifecycle](Purchases-and-Giveaways)
+[Issue tracker](https://github.com/S1qwy/fragment-api-py/issues) · [Error-handling example](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/error_handling.py) · [Payment lifecycle](Purchases-and-Giveaways)

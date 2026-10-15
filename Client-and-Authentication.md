@@ -1,6 +1,6 @@
 # Client and Authentication
 
-**13.0.0 / Integration**
+**Integration / current dev branch**
 
 [Home](Home) / Client and Authentication / [Next: Purchases](Purchases-and-Giveaways)
 
@@ -27,6 +27,8 @@
 | `gas_reserve_nanoton` | `50_000_000` | Native balance reserve used during preflight |
 | `confirmation_timeout` | `60.0` | Purchase fulfillment polling window |
 | `wallet_auth` | Inferred | Explicit capability-mode override |
+| `payment_storage` | `SQLitePaymentStorage()` | Durable automatic-payment journal |
+| `wallet_lock_factory` | Local OS file lock | Callable receiving canonical payer address and returning an async context manager |
 
 The parameters beginning with `shared_auth_seed` are keyword-only.
 
@@ -39,9 +41,10 @@ The proxy setting is passed to Fragment and authentication sessions. The current
 | `V4R2` | 4 |
 | `V5R1` | 255 |
 | `HighloadV2` | 254 |
-| `HighloadV3R1` | 254 |
+| `HighloadV3R1` | 64,516 |
+| `WalletTg` | 255 |
 
-Names are resolved case-insensitively. These limits apply to the complete invoice message list.
+Names are resolved case-insensitively. These limits follow the installed contract classes and apply to the complete combined wallet message list, including the native fee message. A batch is never automatically split.
 
 The installed `tonutils` version must expose the required wallet classes and transfer APIs. Preparation can reject a payload when the installed transfer builder cannot preserve its state initialization.
 
@@ -91,7 +94,7 @@ The callback may be synchronous or asynchronous.
 
 The utility-level authentication function has an `auth_timeout` parameter, defaulting to 180 seconds. The static client wrapper does not expose that parameter.
 
-**Source:** [authentication.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/authentication.py)
+**Source:** [authentication.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/authentication.py)
 
 ## Refreshing a session
 
@@ -122,7 +125,7 @@ It takes precedence over local account derivation.
 
 If automatic broadcasting is enabled, the signing wallet must match the invoice sender.
 
-For external signing, configure the actual external account. The shared wallet-auth fallback account is not a substitute for your signer's identity.
+For external signing, configure the actual external account. The shared authentication wallet is never selected as a payer or external-signing fallback. A missing payer seed and missing `sender_account` cause TON preparation to fail before invoice initialization.
 
 ## Session storage
 
@@ -172,7 +175,19 @@ Use a direct storage lookup first if your application must never start an intera
 
 Restricted shared-wallet sessions are not persisted by the client.
 
-**Source:** [session_storage.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/session_storage.py)
+**Source:** [session_storage.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/session_storage.py)
+
+## Payment persistence and coordination
+
+Session storage holds Fragment cookies; payment storage is a separate interface for signed intents and receipts. `SQLitePaymentStorage(path=None)` defaults to `~/.fragment-api/payments.sqlite3`. A custom `PaymentStorage` implements async `save(record)`, `get(operation_id)`, and `list(sender_address=None)`.
+
+The journal stores signed BOCs and invoice contexts, without mnemonic phrases, provider API keys, or cookies. Preserve it across restarts and protect its access. Closing a client does not delete payment records.
+
+Default OS locks under `~/.fragment-api/wallet-locks` coordinate local clients/processes sharing the same home and journal. A custom `wallet_lock_factory(address)` must return an async context manager holding an exclusive payer lock through signing, journal persistence, send, and wallet sequence observation. Multiple hosts require both a shared store and a distributed lock factory.
+
+Recovery methods are `get_payment`, `list_payments`, `reconcile_payment`, and `resolve_payment`. See [Payment Batches and Recovery](Payment-Batches-and-Recovery) for signatures, deployment requirements, and operator evidence rules.
+
+Timeouts must be finite positive numeric values; booleans and numeric strings are rejected.
 
 ## Lifecycle and properties
 

@@ -1,6 +1,6 @@
 # Purchases and Giveaways
 
-**13.0.0 / Payments**
+**Payments / current dev branch**
 
 [Client and Authentication](Client-and-Authentication) / Purchases and Giveaways / [Marketplace](Marketplace-and-Search)
 
@@ -16,7 +16,7 @@
 | Receipt, `confirmed=True` | Purchase polling observed Fragment completion | Record the service receipt |
 | `BroadcastUncertainError` | Broadcast outcome unknown | Stop; do not create a replacement payment automatically |
 
-The current purchase poller recognizes completion when the state response reports `mode="done"` and `need_update=False`.
+The purchase poller requires `mode="done"`, `need_update=False`, and a returned `req_id` or `id` matching the invoice. A generic page completion or accepted `confirmReq` does not establish fulfillment. Missing correlation leaves `confirmed=False` with an explanation.
 
 This is a service-level signal, not independent proof of every on-chain action.
 
@@ -63,9 +63,8 @@ Preparation still needs a sender account:
 
 1. Explicit `sender_account`, when supplied.
 2. An account derived from the configured payer seed.
-3. In restricted mode only, the shared authentication account as a fallback.
 
-For a real external signer, use option 1 or 2. Do not assume an invoice prepared for the fallback account can be paid by another wallet.
+There is no shared-auth-account fallback. Without either real payer identity, TON preparation raises `ConfigurationError` before initializing the invoice.
 
 Preserve:
 
@@ -83,7 +82,7 @@ The `raw` response is diagnostic source data. Use the final `messages` list when
 
 ## Native payment accounting
 
-Native TON payments include a separate library fee message of **0.5% of the explicit native principal**, rounded upward to integer nanotons.
+Native TON payments include a separate library fee message based on `FEE_BASIS_POINTS / 100` percent of the explicit native principal, rounded upward to integer nanotons. For example, `150` means **1.5%**. Check the constant in your installed revision. The fee is sent to `FEE_ADDRESS`; it is separate from network fees and voluntary project support.
 
 The fee is not calculated from attached gas or arbitrary service messages.
 
@@ -104,28 +103,37 @@ Supported payment methods are native TON and USDT-TON, including their aliases.
 
 ### Execution contract
 
-- Items are processed in order.
-- Each invoice has its own preparation or broadcast.
-- An invoice's message list is not split to fit wallet limits.
-- The SDK does not promise cross-invoice atomicity.
-- Highload wallets do not change this per-invoice behavior.
-- An unresolved broadcast stops the remaining batch.
-- Other caught item errors are recorded and processing continues.
+- Validate every input before requesting invoices, then prepare all invoices in order.
+- Combine their complete invoice messages into one signed external wallet message.
+- Sum per-invoice native fees into one fee message; count the configured gas reserve once.
+- Sum exact USDT units and check the combined token/native balance requirements.
+- Use the earliest invoice expiration and reject duplicate request ids or mixed senders/methods.
+- Reject preparation errors, expired invoices, and capacity overflow before sending; never silently split a batch.
+- One wallet submission does not guarantee atomic downstream execution or fulfillment. Confirm each invoice separately.
 
-### Counters
+Highload wallets increase the available message capacity while retaining the same single-submission contract.
+
+### Counters and payloads
 
 | Field | Meaning |
 |:--|:--|
 | `total` | Input item count |
-| `succeeded` | Items marked `ok`, including prepared items |
-| `failed` | Items not marked `ok`, including unattempted remainder items |
-| `chunks_sent` | Broadcasts whose calls returned successfully |
-| `prepared_transactions` | Unsigned invoice results |
-| `items` | Per-item status and result |
+| `succeeded` | Prepared items or items in an accepted wallet submission; not fulfillment |
+| `failed` | Items not marked `ok` |
+| `chunks_sent` | 0 or 1 known accepted wallet submissions; uncertain sends have 0 |
+| `transaction` | Combined unsigned payload for external signing |
+| `prepared_transactions` | Component invoices retained for inspection in preparation mode |
+| `receipt` | Combined wallet receipt, when available |
+| `operation_id` | Durable journal identifier for automatic sends |
+| `items` | Per-invoice status and typed result; every `chunk_index` is 0 |
 
-Do not interpret `succeeded` as “fulfilled purchases”.
+Sign the combined `transaction` once. Do not also send its component `prepared_transactions`.
+
+Validation/preparation errors raise before any send. A blocked preflight raises `BroadcastUncertainError` with `attempted=False` and references the earlier operation. An attempted uncertain batch returns `unknown` item outcomes; inspect its `operation_id` and recorded BOC instead of repeating payment.
 
 Possible item statuses are `prepared`, `broadcast`, `confirmed`, `failed`, and `unknown`.
+
+See [Payment Batches and Recovery](Payment-Batches-and-Recovery) for journal persistence, recovery APIs, and operator resolution.
 
 ## Giveaways
 
@@ -186,12 +194,12 @@ A successful EVM transaction receipt is not itself a Fragment fulfillment receip
 
 ## Reliability boundaries
 
-The wallet lock is per client instance. Applications using the same payer across several clients or workers must provide their own coordination.
+OS wallet locks coordinate local clients/processes keyed by canonical payer address. All workers must share the same journal and home directory. Multi-host deployments must inject both shared `PaymentStorage` and a distributed `wallet_lock_factory`.
 
-Network failure after a send attempt can leave the outcome unknown. Cancellation and process termination also require application-level reconciliation.
+Automatic sends save the signed BOC and invoice contexts before the provider call. A network failure, cancellation, or process exit can leave `unknown`/`sending` state. Resume through `reconcile_payment(operation_id)` with the original Fragment session; it does not rebroadcast.
 
 Do not wrap payment methods in generic retry loops.
 
 ---
 
-**Examples:** [Stars](https://github.com/S1qwy/fragment-api-py/blob/main/examples/purchase_stars.py) · [Batches](https://github.com/S1qwy/fragment-api-py/blob/main/examples/batch_purchase.py) · [External signing](https://github.com/S1qwy/fragment-api-py/blob/main/examples/external_signing.py) · [Giveaways](https://github.com/S1qwy/fragment-api-py/blob/main/examples/giveaways.py)
+**Examples:** [Stars](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/purchase_stars.py) · [Batches](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/batch_purchase.py) · [External signing](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/external_signing.py) · [Giveaways](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/giveaways.py)
