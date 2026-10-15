@@ -1,8 +1,8 @@
 # Payment Batches and Recovery
 
 > [!NOTE]
-> This page describes the current `dev` branch. The published 13.0.0 package may differ.
-> Use the matching source revision when integrating these APIs.
+> This page describes version 14.0.0. Integrators upgrading from version 13
+> should read the [migration notes](Home#migrating-to-1400).
 
 [Home](Home) / [Purchases and Giveaways](Purchases-and-Giveaways) / Payment Batches and Recovery
 
@@ -22,8 +22,7 @@ balance, or capacity error sends nothing. Use a smaller batch or an appropriate
 highload wallet when capacity is exceeded.
 
 The native service fee is `FEE_BASIS_POINTS / 100` percent of each invoice's
-principal, rounded upward to integer nanotons. For example, a configured value
-of `150` charges 1.5%. This fee is separate from network fees and goes to
+principal, rounded upward to integer nanotons. The version 14 default is `150`, which charges **1.5%**. This fee is separate from network fees and goes to
 `FEE_ADDRESS` in `FragmentAPI/types/constants.py`. It is not an optional donation.
 USDT and external EVM payments do not receive this native percentage fee.
 The batch preserves the sum of per-invoice fees and sends it as one fee message.

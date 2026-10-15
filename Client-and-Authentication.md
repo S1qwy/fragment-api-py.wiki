@@ -1,6 +1,6 @@
 # Client and Authentication
 
-**Integration / current dev branch**
+**14.0.0 / Integration**
 
 [Home](Home) / Client and Authentication / [Next: Purchases](Purchases-and-Giveaways)
 
@@ -94,7 +94,7 @@ The callback may be synchronous or asynchronous.
 
 The utility-level authentication function has an `auth_timeout` parameter, defaulting to 180 seconds. The static client wrapper does not expose that parameter.
 
-**Source:** [authentication.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/authentication.py)
+**Source:** [authentication.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/authentication.py)
 
 ## Refreshing a session
 
@@ -175,7 +175,7 @@ Use a direct storage lookup first if your application must never start an intera
 
 Restricted shared-wallet sessions are not persisted by the client.
 
-**Source:** [session_storage.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/session_storage.py)
+**Source:** [session_storage.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/session_storage.py)
 
 ## Payment persistence and coordination
 

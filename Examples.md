@@ -1,6 +1,6 @@
 # Examples
 
-**Executable workflows / current dev branch**
+**14.0.0 / Executable workflows**
 
 [Home](Home) / Examples
 
@@ -10,9 +10,9 @@
 
 Examples live in the repository so that configuration, execution guards, and lifecycle handling stay in one place.
 
-**[Open the examples directory](https://github.com/S1qwy/fragment-api-py/tree/dev/examples)**
+**[Open the examples directory](https://github.com/S1qwy/fragment-api-py/tree/main/examples)**
 
-**[Read workspace configuration](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/README.md)**
+**[Read workspace configuration](https://github.com/S1qwy/fragment-api-py/blob/main/examples/README.md)**
 
 This page explains which example to choose and what it does. Python source is linked rather than duplicated here.
 
@@ -41,10 +41,10 @@ All examples use environment variables through `_common.py`.
 
 | File | Actions | How it works |
 |:--|:--|:--|
-| [basic_setup.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/basic_setup.py) | `read`, `payer`, `highload`, `external` | Builds configurations and displays credential-free client information |
-| [authentication.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/authentication.py) | `qr`, `phone` | Runs interactive Telegram authentication and saves cookies without printing them |
-| [wallet_auth.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/wallet_auth.py) | `quote`, `restrictions`, `purchase` | Demonstrates restricted sessions and separation of authentication wallet from payer |
-| [session_storage.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/session_storage.py) | `files`, `redis` | Loads an existing full session and closes Redis resources explicitly |
+| [basic_setup.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/basic_setup.py) | `read`, `payer`, `highload`, `external` | Builds configurations and displays credential-free client information |
+| [authentication.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/authentication.py) | `qr`, `phone` | Runs interactive Telegram authentication and saves cookies without printing them |
+| [wallet_auth.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/wallet_auth.py) | `quote`, `restrictions`, `purchase` | Demonstrates restricted sessions and separation of authentication wallet from payer |
+| [session_storage.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/session_storage.py) | `files`, `redis` | Loads an existing full session and closes Redis resources explicitly |
 
 **Start here:** `basic_setup.py`, then `authentication.py` if you need user-owned account operations.
 
@@ -54,10 +54,10 @@ The session-storage example intentionally does not start interactive authenticat
 
 | File | Actions | How it works |
 |:--|:--|:--|
-| [purchase_stars.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/purchase_stars.py) | `recipient`, `prepare`, `purchase`, `usdt`, `hidden-sender` | Separates recipient lookup, unsigned preparation, and native or USDT payment |
-| [purchase_premium.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/purchase_premium.py) | `recipient`, `prepare`, `purchase`, `evm` | Demonstrates three-month gifts and an external Base invoice |
-| [batch_purchase.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/batch_purchase.py) | `prepare`, `purchase`, `highload` | Prepares all invoices, sends one combined wallet message, and retains per-invoice outcomes |
-| [giveaways.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/giveaways.py) | `recipients`, `prepare`, `stars`, `premium` | Uses total Stars packages and separately configured Premium winner counts |
+| [purchase_stars.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/purchase_stars.py) | `recipient`, `prepare`, `purchase`, `usdt`, `hidden-sender` | Separates recipient lookup, unsigned preparation, and native or USDT payment |
+| [purchase_premium.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/purchase_premium.py) | `recipient`, `prepare`, `purchase`, `evm` | Demonstrates three-month gifts and an external Base invoice |
+| [batch_purchase.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/batch_purchase.py) | `prepare`, `purchase`, `highload` | Prepares all invoices, sends one combined wallet message, and retains per-invoice outcomes |
+| [giveaways.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/giveaways.py) | `recipients`, `prepare`, `stars`, `premium` | Uses total Stars packages and separately configured Premium winner counts |
 
 **Important:** batch `succeeded` includes prepared items. It does not mean that every recipient has received the service.
 
@@ -67,8 +67,8 @@ Batches use one wallet submission for both ordinary and highload wallets. Highlo
 
 | File | Actions | How it works |
 |:--|:--|:--|
-| [external_signing.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/external_signing.py) | `prepare`, `confirm` | Exports the complete unsigned TON message list and separately reports an already broadcast signed BOC |
-| [evm_payment_automation.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/evm_payment_automation.py) | `ethereum`, `base`, `polygon` | Requests EVM invoices and displays exact raw token amounts for an external integration |
+| [external_signing.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/external_signing.py) | `prepare`, `confirm` | Exports the complete unsigned TON message list and separately reports an already broadcast signed BOC |
+| [evm_payment_automation.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/evm_payment_automation.py) | `ethereum`, `base`, `polygon` | Requests EVM invoices and displays exact raw token amounts for an external integration |
 
 The historical EVM example filename is retained, but the updated example deliberately does not broadcast EVM transactions.
 
@@ -86,8 +86,8 @@ The exported unsigned JSON file does not contain or restore the original Fragmen
 
 | File | Actions | How it works |
 |:--|:--|:--|
-| [topup_grams.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/topup_grams.py) | `recipient`, `prepare`, `topup`, `unified` | Shows native TON Ads top-ups and the unified purchase dispatcher |
-| [gateway_and_ads.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/gateway_and_ads.py) | `quote`, `prepare-gateway`, `gateway`, `ads` | Quotes Gateway credits and recharges explicitly supplied account identifiers |
+| [topup_grams.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/topup_grams.py) | `recipient`, `prepare`, `topup`, `unified` | Shows native TON Ads top-ups and the unified purchase dispatcher |
+| [gateway_and_ads.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/gateway_and_ads.py) | `quote`, `prepare-gateway`, `gateway`, `ads` | Quotes Gateway credits and recharges explicitly supplied account identifiers |
 
 `topup_grams.py` keeps its historical filename. The native asset is TON.
 
@@ -95,9 +95,9 @@ The exported unsigned JSON file does not contain or restore the original Fragmen
 
 | File | Actions | How it works |
 |:--|:--|:--|
-| [search_marketplace.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/search_marketplace.py) | `usernames`, `numbers`, `gifts`, `filters`, `filtered` | Uses bounded pagination, repeated-cursor protection, and exact gift filter values |
-| [item_details.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/item_details.py) | `username`, `number`, `gift`, `history` | Reads asset details and follows a public history cursor |
-| [prices.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/prices.py) | `stars`, `custom`, `premium` | Reads package and custom-quantity prices |
+| [search_marketplace.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/search_marketplace.py) | `usernames`, `numbers`, `gifts`, `filters`, `filtered` | Uses bounded pagination, repeated-cursor protection, and exact gift filter values |
+| [item_details.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/item_details.py) | `username`, `number`, `gift`, `history` | Reads asset details and follows a public history cursor |
+| [prices.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/prices.py) | `stars`, `custom`, `premium` | Reads package and custom-quantity prices |
 
 Use `filters` before `filtered` to discover valid collection-specific values.
 
@@ -107,9 +107,9 @@ These examples do not enable an automatic payer.
 
 | File | Actions | How it works |
 |:--|:--|:--|
-| [wallet_and_profile.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/wallet_and_profile.py) | `wallet`, `profile`, `sessions`, `terminate`, `refresh` | Separates blockchain balance inspection from private profile and session operations |
-| [transaction_history.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/transaction_history.py) | `stars`, `premium`, `topups` | Reads user-owned purchase history |
-| [marketplace_bids_and_auctions.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/marketplace_bids_and_auctions.py) | `assets`, `bids`, `bid`, `offer`, `auction`, `sell`, `cancel`, `destinations`, `assign`, `subscribe`, `unsubscribe` | Manages explicitly selected owned assets and marketplace actions |
+| [wallet_and_profile.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/wallet_and_profile.py) | `wallet`, `profile`, `sessions`, `terminate`, `refresh` | Separates blockchain balance inspection from private profile and session operations |
+| [transaction_history.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/transaction_history.py) | `stars`, `premium`, `topups` | Reads user-owned purchase history |
+| [marketplace_bids_and_auctions.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/marketplace_bids_and_auctions.py) | `assets`, `bids`, `bid`, `offer`, `auction`, `sell`, `cancel`, `destinations`, `assign`, `subscribe`, `unsubscribe` | Manages explicitly selected owned assets and marketplace actions |
 
 The assignment example disables automatic bot-assignment payment so that a returned payment requirement can be reviewed first.
 
@@ -119,8 +119,8 @@ The session-termination example requires an exact session ID. It does not termin
 
 | File | Actions | How it works |
 |:--|:--|:--|
-| [nft_transfers_and_withdrawals.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/nft_transfers_and_withdrawals.py) | `recipient`, `transfer`, `nft-init`, `nft-confirm`, `stars-init`, `stars-confirm`, `ads-init`, `ads-confirm` | Keeps withdrawal initialization separate from explicit challenge approval |
-| [anonymous_numbers.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/anonymous_numbers.py) | `code`, `poll`, `enable`, `disable`, `terminate` | Reads code availability without logging the code and guards account mutations |
+| [nft_transfers_and_withdrawals.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/nft_transfers_and_withdrawals.py) | `recipient`, `transfer`, `nft-init`, `nft-confirm`, `stars-init`, `stars-confirm`, `ads-init`, `ads-confirm` | Keeps withdrawal initialization separate from explicit challenge approval |
+| [anonymous_numbers.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/anonymous_numbers.py) | `code`, `poll`, `enable`, `disable`, `terminate` | Reads code availability without logging the code and guards account mutations |
 
 Use these only with a user-owned full-account session.
 
@@ -130,10 +130,10 @@ Withdrawal approval hashes and opaque state belong to the original approval flow
 
 | File | Actions | How it works |
 |:--|:--|:--|
-| [raw_api_calls.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/raw_api_calls.py) | `search`, `prices`, `confirm` | Demonstrates raw response handling and original-session BOC reporting |
-| [error_handling.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/error_handling.py) | `validation`, `restrictions`, `purchase` | Separates local validation, capability restrictions, wallet failures, and broadcast uncertainty |
-| [backward_compatibility.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/backward_compatibility.py) | `aliases` | Checks retained names and properties without network access |
-| [logging_setup.py](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/logging_setup.py) | `console`, `library` | Configures logging without claiming automatic HTTP tracing |
+| [raw_api_calls.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/raw_api_calls.py) | `search`, `prices`, `confirm` | Demonstrates raw response handling and original-session BOC reporting |
+| [error_handling.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/error_handling.py) | `validation`, `restrictions`, `purchase` | Separates local validation, capability restrictions, wallet failures, and broadcast uncertainty |
+| [backward_compatibility.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/backward_compatibility.py) | `aliases` | Checks retained names and properties without network access |
+| [logging_setup.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/logging_setup.py) | `console`, `library` | Configures logging without claiming automatic HTTP tracing |
 
 Do not retain an example named `logging.py` beside these scripts. It can shadow Python's standard logging module.
 
@@ -165,4 +165,4 @@ Before turning an example into a service:
 
 ---
 
-[Workspace configuration](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/README.md) · [Payment lifecycle](Purchases-and-Giveaways) · [Issue tracker](https://github.com/S1qwy/fragment-api-py/issues)
+[Workspace configuration](https://github.com/S1qwy/fragment-api-py/blob/main/examples/README.md) · [Payment lifecycle](Purchases-and-Giveaways) · [Issue tracker](https://github.com/S1qwy/fragment-api-py/issues)

@@ -1,6 +1,6 @@
 # Purchases and Giveaways
 
-**Payments / current dev branch**
+**14.0.0 / Payments**
 
 [Client and Authentication](Client-and-Authentication) / Purchases and Giveaways / [Marketplace](Marketplace-and-Search)
 
@@ -82,7 +82,7 @@ The `raw` response is diagnostic source data. Use the final `messages` list when
 
 ## Native payment accounting
 
-Native TON payments include a separate library fee message based on `FEE_BASIS_POINTS / 100` percent of the explicit native principal, rounded upward to integer nanotons. For example, `150` means **1.5%**. Check the constant in your installed revision. The fee is sent to `FEE_ADDRESS`; it is separate from network fees and voluntary project support.
+Native TON payments include a separate library fee message based on `FEE_BASIS_POINTS / 100` percent of the explicit native principal, rounded upward to integer nanotons. The version 14 default is `150`, or **1.5%**. Check the constant when using a modified revision. The fee is sent to `FEE_ADDRESS`; it is separate from network fees and voluntary project support.
 
 The fee is not calculated from attached gas or arbitrary service messages.
 
@@ -202,4 +202,4 @@ Do not wrap payment methods in generic retry loops.
 
 ---
 
-**Examples:** [Stars](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/purchase_stars.py) · [Batches](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/batch_purchase.py) · [External signing](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/external_signing.py) · [Giveaways](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/giveaways.py)
+**Examples:** [Stars](https://github.com/S1qwy/fragment-api-py/blob/main/examples/purchase_stars.py) · [Batches](https://github.com/S1qwy/fragment-api-py/blob/main/examples/batch_purchase.py) · [External signing](https://github.com/S1qwy/fragment-api-py/blob/main/examples/external_signing.py) · [Giveaways](https://github.com/S1qwy/fragment-api-py/blob/main/examples/giveaways.py)

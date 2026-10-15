@@ -5,19 +5,20 @@
 <h1 align="center">Fragment API Python</h1>
 
 <p align="center">
-  <strong>Documentation / 13.0.0</strong><br>
+  <strong>Documentation / 14.0.0</strong><br>
   Authentication, payments, marketplace data, and account operations.
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-13.0.0-0098EA?style=flat-square" alt="SDK 13.0.0"></a>
-  <a href="https://github.com/S1qwy/fragment-api-py/tree/dev/examples"><img src="https://img.shields.io/badge/Examples-Source-182C44?style=flat-square" alt="Example source"></a>
+  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.0.0-0098EA?style=flat-square" alt="SDK 14.0.0"></a>
+  <a href="https://github.com/S1qwy/fragment-api-py/tree/main/examples"><img src="https://img.shields.io/badge/Examples-Source-182C44?style=flat-square" alt="Example source"></a>
 </p>
 
 ---
 
 > [!NOTE]
-> Payment batches, durable recovery, and process coordination below describe the current `dev` branch, not a newly published PyPI release.
+> Payment batches, durable recovery, and process coordination below describe version 14.0.0.
+> Review the migration notes when upgrading from version 13.
 
 ## Find your starting point
 
@@ -88,6 +89,21 @@ For external signing, supply the real signer's TON Connect account. Do not use t
 
 EVM methods return invoices. The SDK does not broadcast EVM transactions.
 
+## Migrating to 14.0.0
+
+| Version 13 behavior | Version 14 behavior |
+|:--|:--|
+| Separate invoice broadcasts in a batch | Prepare all invoices, then submit one wallet message |
+| Continue after some item preparation errors | Raise before sending if batch preparation fails |
+| Arbitrarily large batches | Reject capacity overflow without automatically splitting |
+| Shared auth wallet can be a fallback sender | Require an explicit sender account or payer seed |
+| Generic page completion can confirm a purchase | Require completion correlated with the invoice id |
+| Payment recovery is application-owned | Durable signed-intent journal and recovery APIs |
+| A client-instance lock coordinates sends | OS payer lock across local processes; shared adapters for multiple hosts |
+| Historical native service fee | 1.5% of explicit native principal, separate from network fees |
+
+Preserve `~/.fragment-api` or configure persistent payment storage, keep the original Fragment session for invoice confirmation, and use `BatchResult.transaction` for a single external signature. Do not also broadcast the component invoices. See [Payment Batches and Recovery](Payment-Batches-and-Recovery).
+
 ## Migrating to 13.0.0
 
 | Previous behavior or assumption | Version 13 |
@@ -96,7 +112,7 @@ EVM methods return invoices. The SDK does not broadcast EVM transactions.
 | `marketapp_token` | Removed from the constructor |
 | `MarketAppAPIError` | Removed |
 | “No KYC” as a guarantee | Not provided |
-| Batch means one transaction | On `dev`, one combined wallet submission; fulfillment remains per invoice |
+| Batch means one transaction | Version 13 processed invoices separately; version 14 restores one combined wallet submission |
 | Sent means delivered | Check fulfillment fields |
 | Confirmation from seqno or balance changes | Not used as proof of this invoice |
 | Highload version `HIGHLOAD_V3` | Use `HighloadV3R1` |
@@ -107,7 +123,7 @@ EVM methods return invoices. The SDK does not broadcast EVM transactions.
 
 Supported compatibility names include `ConfigError`, `topup_gram`, `topup_ton`, `gram` payment aliases, `ton_price`, `ton_rate`, and `NoKycBatchResult`.
 
-## Changes on dev
+## Release 14.0.0
 
 - Batches validate and prepare all invoices before a single wallet submission; capacity/preparation failures send nothing.
 - Native fees use `FEE_BASIS_POINTS / 100` percent (`150` means 1.5%), independently of network fees.
@@ -124,7 +140,7 @@ See [Payment Batches and Recovery](Payment-Batches-and-Recovery) for the executi
 - Do not print mnemonics, cookies, OAuth tokens, login codes, or signed BOCs.
 - Session storage is not an encrypted secret vault.
 - Reconcile uncertain broadcasts instead of creating replacement payments.
-- On `dev`, OS wallet locks coordinate local clients/processes sharing the same home and journal. Multiple hosts need shared storage and a distributed lock factory.
+- OS wallet locks coordinate local clients/processes sharing the same home and journal. Multiple hosts need shared storage and a distributed lock factory.
 - Server behavior and HTML can change without an SDK release.
 
 This is an unofficial project, not an official Fragment or Telegram API.

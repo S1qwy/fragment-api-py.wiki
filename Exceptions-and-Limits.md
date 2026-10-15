@@ -1,6 +1,6 @@
 # Exceptions and Limits
 
-**Reliability / current dev branch**
+**14.0.0 / Reliability**
 
 [Home](Home) / Exceptions and Limits / [Examples](Examples)
 
@@ -165,4 +165,4 @@ For a payment issue, do not repeat the payment merely to generate another log.
 
 ---
 
-[Issue tracker](https://github.com/S1qwy/fragment-api-py/issues) · [Error-handling example](https://github.com/S1qwy/fragment-api-py/blob/dev/examples/error_handling.py) · [Payment lifecycle](Purchases-and-Giveaways)
+[Issue tracker](https://github.com/S1qwy/fragment-api-py/issues) · [Error-handling example](https://github.com/S1qwy/fragment-api-py/blob/main/examples/error_handling.py) · [Payment lifecycle](Purchases-and-Giveaways)
