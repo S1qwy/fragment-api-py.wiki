@@ -1,6 +1,6 @@
 # Marketplace and Search
 
-**14.1.0 / Discovery**
+**14.1.1 / Discovery**
 
 [Home](Home) / Marketplace and Search / [Asset Management](Asset-Management)
 
@@ -128,7 +128,7 @@ Item types are `1` for usernames, `3` for numbers, and `5` for gifts.
 
 ## Private purchase history
 
-These methods require a user-owned cookie session and are blocked in restricted wallet-auth mode:
+These methods require a user-owned cookie session, as do all Fragment HTTP operations:
 
 | Method | Default sort | Result |
 |:--|:--|:--|

@@ -1,6 +1,6 @@
 # Data Models
 
-**14.1.0 / Typed results**
+**14.1.1 / Typed results**
 
 [Home](Home) / Data Models / [Exceptions and Limits](Exceptions-and-Limits)
 
@@ -143,7 +143,7 @@ Input fields:
 
 `succeeded` includes prepared results. It is not a fulfillment counter.
 
-`NoKycBatchResult` is a compatibility subclass returned in restricted wallet-auth mode.
+`BatchResult` is returned for every batch. The shared-mode `NoKycBatchResult` type was removed in 14.1.1.
 
 ## Payment recovery models
 

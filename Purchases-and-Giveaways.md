@@ -1,6 +1,6 @@
 # Purchases and Giveaways
 
-**14.1.0 / Payments**
+**14.1.1 / Payments**
 
 [Client and Authentication](Client-and-Authentication) / Purchases and Giveaways / [Marketplace](Marketplace-and-Search)
 
@@ -28,7 +28,7 @@ This is a service-level signal, not independent proof of every on-chain action.
 
 Requires a payer seed and provider key. It does not require full Fragment account cookies merely to read the payer's blockchain balance.
 
-The shared authentication wallet is not selected by this method.
+This method uses only your configured wallet seed and provider key.
 
 `balance_nanoton` is the exact native integer balance. `usdt_balance=None` means the token balance could not be obtained, not that it is zero.
 

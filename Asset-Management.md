@@ -1,6 +1,6 @@
 # Asset Management
 
-**14.1.0 / User-owned operations**
+**14.1.1 / User-owned operations**
 
 [Home](Home) / Asset Management / [Data Models](Data-Models)
 
@@ -8,7 +8,7 @@
 
 > [!IMPORTANT]
 > Account operations require your own authenticated cookie session.
-> Restricted wallet-auth mode blocks these methods before shared authentication is attempted.
+> All Fragment HTTP operations require cookies; no shared authentication mode exists.
 
 ## Capability requirements
 
@@ -161,7 +161,7 @@ Terminating a Fragment session and terminating Telegram sessions for an anonymou
 
 `recharge_ads`, `get_gateway_price`, and `recharge_gateway` belong to the invoice purchase engine.
 
-They are not automatically blocked merely because private asset management is unavailable. See [Purchases and Giveaways](Purchases-and-Giveaways).
+They require the same user-owned cookies as other Fragment HTTP operations. See [Purchases and Giveaways](Purchases-and-Giveaways).
 
 ---
 

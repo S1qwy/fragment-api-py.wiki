@@ -1,6 +1,6 @@
 ---
 
-**Fragment API Python · 14.1.0**
+**Fragment API Python · 14.1.1**
 
 [Documentation home](Home) · [Examples](Examples) · [GitHub](https://github.com/S1qwy/fragment-api-py)
 

@@ -1,6 +1,6 @@
 # Client and Authentication
 
-**14.1.0 / Integration**
+**14.1.1 / Integration**
 
 [Home](Home) / Client and Authentication / [Next: Purchases](Purchases-and-Giveaways)
 
@@ -22,15 +22,13 @@
 | `session_storage` | `None` | Optional user-session persistence backend |
 | `session_id` | `None` | Persistence identifier |
 | `auto_refresh_cookies` | `False` | Refresh proof after supported session-expiration responses |
-| `shared_auth_seed` | Built-in value | Restricted authentication seed override |
 | `sender_account` | `None` | Complete external signer's TON Connect account |
 | `gas_reserve_nanoton` | `50_000_000` | Native balance reserve used during preflight |
 | `confirmation_timeout` | `60.0` | Purchase fulfillment polling window |
-| `wallet_auth` | Inferred | Explicit capability-mode override |
 | `payment_storage` | `SQLitePaymentStorage()` | Durable automatic-payment journal |
 | `wallet_lock_factory` | Local OS file lock | Callable receiving canonical payer address and returning an async context manager |
 
-The parameters beginning with `shared_auth_seed` are keyword-only.
+The parameters beginning with `sender_account` are keyword-only.
 
 The proxy setting is passed to Fragment and authentication sessions. The current blockchain-provider factory does not forward this proxy setting to `tonutils`.
 
@@ -70,7 +68,7 @@ Cookie mode validates `stel_ssid`, `stel_dt`, and `stel_token`.
 
 Account read methods do not all locally require `stel_ton_token`; the server still decides whether the supplied session is authorized.
 
-Providing an empty cookie value does not create a full account session. Without usable cookies, the default mode is restricted wallet authentication.
+Missing cookies fail before Fragment network access. Empty-cookie clients remain usable for offline validation and blockchain wallet utilities; no implicit login takes place.
 
 ## Explicit authentication
 
@@ -100,8 +98,7 @@ The utility-level authentication function has an `auth_timeout` parameter, defau
 
 `refresh_cookies()` refreshes wallet proof.
 
-- Restricted mode uses the shared authentication seed.
-- Cookie mode requires the configured payer seed.
+- Refresh requires your configured wallet seed. No built-in authentication seed exists.
 - It does not silently launch Telegram OAuth.
 - It invalidates cached Fragment API hashes.
 - Full-account cookies are persisted when storage is configured.
@@ -125,7 +122,7 @@ It takes precedence over local account derivation.
 
 If automatic broadcasting is enabled, the signing wallet must match the invoice sender.
 
-For external signing, configure the actual external account. The shared authentication wallet is never selected as a payer or external-signing fallback. A missing payer seed and missing `sender_account` cause TON preparation to fail before invoice initialization.
+For external signing, configure your cookies and the actual external account. A missing payer seed and missing `sender_account` cause TON preparation to fail before invoice initialization.
 
 ## Session storage
 
@@ -173,7 +170,7 @@ If no session exists:
 
 Use a direct storage lookup first if your application must never start an interactive login unexpectedly.
 
-Restricted shared-wallet sessions are not persisted by the client.
+User-owned cookie sessions are persisted when storage is configured.
 
 **Source:** [session_storage.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/session_storage.py)
 
@@ -197,8 +194,6 @@ The client owns one reusable HTTP session, created lazily. Closing is idempotent
 
 | Property | Meaning |
 |:--|:--|
-| `wallet_auth` | Restricted capability mode |
-| `nokyc_mode` | Compatibility alias for `wallet_auth` |
 | `has_wallet` | Payer seed and provider key are configured |
 | `has_cookies` | Cookie dictionary is nonempty |
 | `has_ton_token` | Wallet-session cookie is present |

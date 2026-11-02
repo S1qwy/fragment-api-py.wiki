@@ -5,19 +5,19 @@
 <h1 align="center">Fragment API Python</h1>
 
 <p align="center">
-  <strong>Documentation / 14.1.0</strong><br>
+  <strong>Documentation / 14.1.1</strong><br>
   Authentication, payments, marketplace data, and account operations.
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.1.0-0098EA?style=flat-square" alt="SDK 14.1.0"></a>
+  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.1.1-0098EA?style=flat-square" alt="SDK 14.1.1"></a>
   <a href="https://github.com/S1qwy/fragment-api-py/tree/main/examples"><img src="https://img.shields.io/badge/Examples-Source-182C44?style=flat-square" alt="Example source"></a>
 </p>
 
 ---
 
 > [!NOTE]
-> This documentation describes version 14.1.0, including the payment and recovery features introduced in 14.0.0.
+> This documentation describes version 14.1.1, including the payment and recovery features introduced in 14.0.0.
 > Review the migration notes when upgrading.
 
 ## Find your starting point
@@ -40,7 +40,7 @@ Python **3.10+** is required.
 
 Optional extras are `redis`, `qr`, and `dev`. For example, `pip install "fragment-api-py[redis,qr]"` adds Redis storage and terminal QR rendering.
 
-## Two authentication modes
+## User-owned authentication
 
 ### Cookie session
 
@@ -52,17 +52,11 @@ Minimum cookie keys: `stel_ssid`, `stel_dt`, and `stel_token`.
 
 Automatic account-mode TON payments also require `stel_ton_token`.
 
-### Restricted wallet authentication
+### Explicit login
 
-Omit cookies to select `wallet_auth`.
+All Fragment HTTP operations require your own cookies. Obtain them with `FragmentClient.authenticate()` using your own wallet and Telegram login, or load an existing session from storage. Missing cookies fail before a request; no public seed or implicit wallet proof exists.
 
-The SDK authenticates a restricted Fragment session using a shared V5R1 wallet proof. The configured payer seed remains separate.
-
-Allowed workflows include recipient search, price queries, marketplace reads, and supported purchase requests. Profile, private history, asset management, sessions, anonymous-number account operations, and withdrawals are blocked.
-
-> [!IMPORTANT]
-> `wallet_auth` restricts access to shared-wallet account state. The shared wallet is never selected as the payer.
-> `nokyc_mode` remains only a compatibility alias; the SDK has no separate KYC workflow.
+Client construction without cookies is available for offline validation and blockchain wallet utilities. `refresh_cookies()` requires your supplied seed.
 
 ## Payment execution is a separate choice
 
@@ -72,7 +66,7 @@ Allowed workflows include recipient search, price queries, marketplace reads, an
 | Sender account or derivable payer account, without automatic payment credentials | Unsigned TON preparation |
 | EVM method | External EVM invoice |
 
-For external signing, supply the real signer's TON Connect account. Do not use the shared authentication wallet as your payment identity.
+For external signing, supply your cookie session and the real signer's TON Connect account.
 
 ## Payment methods
 
@@ -87,6 +81,14 @@ For external signing, supply the real signer's TON Connect account. Do not use t
 | `usdc_pol` | Polygon | USDC |
 
 EVM methods return invoices. The SDK does not broadcast EVM transactions.
+
+## Migrating to 14.1.1
+
+- Remove `shared_auth_seed` and `wallet_auth` constructor arguments.
+- Remove reads of `wallet_auth` / `nokyc_mode`; there is no shared mode.
+- Replace `NoKycBatchResult` with `BatchResult`.
+- Supply cookies for every Fragment HTTP operation. Explicit login and cookie refresh use only your wallet seed.
+- The built-in public seed, shared-mode allowlist, module and example are deleted.
 
 ## Migrating to 14.1.0
 
@@ -131,7 +133,11 @@ Preserve `~/.fragment-api` or configure persistent payment storage, keep the ori
 | Float and boolean quantities are accepted | Integer inputs are strict |
 | Shared session can manage an account | Account operations are blocked |
 
-Supported compatibility names include `ConfigError`, `topup_gram`, `topup_ton`, `gram` payment aliases, `ton_price`, `ton_rate`, and `NoKycBatchResult`.
+Supported compatibility names include `ConfigError`, `topup_gram`, `topup_ton`, `gram` payment aliases, `ton_price`, `ton_rate`.
+
+## Release 14.1.1
+
+Shared authentication is removed entirely. Missing cookies fail locally, explicit login uses the caller's wallet, and all batches return `BatchResult`.
 
 ## Release 14.1.0
 
@@ -156,7 +162,6 @@ See [Payment Batches and Recovery](Payment-Batches-and-Recovery) for the executi
 
 ## Security and operational boundaries
 
-- Never store funds in the shared authentication wallet.
 - Do not print mnemonics, cookies, OAuth tokens, login codes, or signed BOCs.
 - Session storage is not an encrypted secret vault.
 - Reconcile uncertain broadcasts instead of creating replacement payments.

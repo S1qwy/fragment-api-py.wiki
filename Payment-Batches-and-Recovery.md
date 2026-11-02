@@ -1,7 +1,7 @@
 # Payment Batches and Recovery
 
 > [!NOTE]
-> This page describes version 14.1.0, retaining the payment contract introduced in 14.0.0. Integrators upgrading from version 13
+> This page describes version 14.1.1, retaining the payment contract introduced in 14.0.0. Integrators upgrading from version 13
 > should read the [migration notes](Home#migrating-to-1400).
 
 [Home](Home) / [Purchases and Giveaways](Purchases-and-Giveaways) / Payment Batches and Recovery
@@ -32,8 +32,8 @@ configured reserve, not an exact network fee estimate for every wallet/batch.
 Without automatic payment credentials, `BatchResult.transaction` is the combined
 unsigned transaction to review and sign. `prepared_transactions` retains the
 individual invoices for inspection: do not sign both those and the combined
-transaction. A real payer seed or complete `sender_account` is required even in
-restricted wallet-auth mode. The shared authentication wallet is never a payer.
+transaction. A real payer seed or complete `sender_account` and your own cookie
+session are required. Shared authentication has been removed.
 
 ## Understanding the result
 

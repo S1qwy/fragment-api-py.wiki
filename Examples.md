@@ -1,6 +1,6 @@
 # Examples
 
-**14.1.0 / Executable workflows**
+**14.1.1 / Executable workflows**
 
 [Home](Home) / Examples
 
@@ -43,10 +43,9 @@ All examples use environment variables through `_common.py`.
 |:--|:--|:--|
 | [basic_setup.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/basic_setup.py) | `read`, `payer`, `highload`, `external` | Builds configurations and displays credential-free client information |
 | [authentication.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/authentication.py) | `qr`, `phone` | Runs interactive Telegram authentication and saves cookies without printing them |
-| [wallet_auth.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/wallet_auth.py) | `quote`, `restrictions`, `purchase` | Demonstrates restricted sessions and separation of authentication wallet from payer |
 | [session_storage.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/session_storage.py) | `files`, `redis` | Loads an existing full session and closes Redis resources explicitly |
 
-**Start here:** `basic_setup.py`, then `authentication.py` if you need user-owned account operations.
+**Start here:** `basic_setup.py`, then `authentication.py` to obtain cookies for Fragment HTTP operations. The shared-auth example has been removed.
 
 The session-storage example intentionally does not start interactive authentication when a session is missing.
 
