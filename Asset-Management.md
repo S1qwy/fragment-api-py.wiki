@@ -1,6 +1,6 @@
 # Asset Management
 
-**14.0.0 / User-owned operations**
+**14.1.0 / User-owned operations**
 
 [Home](Home) / Asset Management / [Data Models](Data-Models)
 
@@ -19,16 +19,18 @@
 | Withdrawal initialization and confirmation | Cookie mode and a constructible destination account |
 | Assignment and subscriptions | Cookie mode; additional payment requirements may apply |
 
-Server-side ownership, verification, and authorization checks still apply.
+Server-side ownership and authorization checks still apply. The SDK has no separate KYC workflow.
 
 ## Profile and inventory
 
 | Method | Purpose |
 |:--|:--|
-| `get_profile()` | User profile and linked-wallet information |
+| `get_profile()` | Telegram name/photo and connected-wallet information from the main-page header |
 | `get_my_assets(item_type="usernames")` | Owned assets |
 | `get_my_bids(item_type="usernames", sort="desc")` | Account bid history |
 | `get_assign_accounts(item_type, slug)` | Telegram assignment destinations |
+
+`get_profile()` no longer requests `/my/profile`. Its `username` is empty because the current header does not expose it. The obsolete verification fields were removed; see [Data Models](Data-Models).
 
 Inventory categories are `usernames`, `numbers`, and `gifts`.
 

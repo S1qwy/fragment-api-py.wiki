@@ -1,6 +1,6 @@
 # Purchases and Giveaways
 
-**14.0.0 / Payments**
+**14.1.0 / Payments**
 
 [Client and Authentication](Client-and-Authentication) / Purchases and Giveaways / [Marketplace](Marketplace-and-Search)
 
@@ -134,6 +134,10 @@ Validation/preparation errors raise before any send. A blocked preflight raises 
 Possible item statuses are `prepared`, `broadcast`, `confirmed`, `failed`, and `unknown`.
 
 See [Payment Batches and Recovery](Payment-Batches-and-Recovery) for journal persistence, recovery APIs, and operator resolution.
+
+## Current invoice preparation
+
+Version 14.1.0 uses ordinary Fragment API errors without a dedicated KYC classifier. Live native-TON checks created unpaid requests and obtained unsigned transactions for Stars, Premium, both giveaway types, and Ads top-ups. No transaction was signed or broadcast. Other payment methods, withdrawal links, and asset mutations were not covered by those checks.
 
 ## Giveaways
 

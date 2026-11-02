@@ -1,6 +1,6 @@
 # Data Models
 
-**14.0.0 / Typed results**
+**14.1.0 / Typed results**
 
 [Home](Home) / Data Models / [Exceptions and Limits](Exceptions-and-Limits)
 
@@ -168,11 +168,13 @@ Input fields:
 | Model | Important fields |
 |:--|:--|
 | `WalletInfo` | `address`, `state`, `gram_balance`, `usdt_balance`, `balance_nanoton` |
-| `ProfileInfo` | `name`, `username`, `photo_url`, `identity_verified`, `wallet_address`, `wallet_label`, `wallet_verified` |
+| `ProfileInfo` | `name`, `username`, `photo_url`, `wallet_address`, `wallet_label` |
 | `RecipientInfo` | `recipient`, `name`, `photo_url`, `myself` |
 | `SessionInfo` | `session_id`, `device`, `location`, `date`, `is_current` |
 | `LoginCodeResult` | `number`, `code`, `active_sessions` |
 | `TerminateSessionsResult` | `number`, `message` |
+
+`ProfileInfo` is read from the full page header. `username` is an empty string when unavailable; `photo_url`, `wallet_address`, and `wallet_label` may be `None`. The obsolete `identity_verified` and `wallet_verified` fields were removed in 14.1.0.
 
 `WalletInfo.usdt_balance` may be `None`.
 

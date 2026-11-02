@@ -1,6 +1,6 @@
 ### Fragment API Python
 
-**Documentation / 14.0.0**
+**Documentation / 14.1.0**
 
 ---
 
@@ -30,6 +30,5 @@
 ---
 
 [Report an issue](https://github.com/S1qwy/fragment-api-py/issues)  
-[Telegram](https://t.me/fragment_api_lib)
 
 Maintained by [S1qwy](https://github.com/S1qwy)

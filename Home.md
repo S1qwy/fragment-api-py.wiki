@@ -5,20 +5,20 @@
 <h1 align="center">Fragment API Python</h1>
 
 <p align="center">
-  <strong>Documentation / 14.0.0</strong><br>
+  <strong>Documentation / 14.1.0</strong><br>
   Authentication, payments, marketplace data, and account operations.
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.0.0-0098EA?style=flat-square" alt="SDK 14.0.0"></a>
+  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.1.0-0098EA?style=flat-square" alt="SDK 14.1.0"></a>
   <a href="https://github.com/S1qwy/fragment-api-py/tree/main/examples"><img src="https://img.shields.io/badge/Examples-Source-182C44?style=flat-square" alt="Example source"></a>
 </p>
 
 ---
 
 > [!NOTE]
-> Payment batches, durable recovery, and process coordination below describe version 14.0.0.
-> Review the migration notes when upgrading from version 13.
+> This documentation describes version 14.1.0, including the payment and recovery features introduced in 14.0.0.
+> Review the migration notes when upgrading.
 
 ## Find your starting point
 
@@ -61,9 +61,8 @@ The SDK authenticates a restricted Fragment session using a shared V5R1 wallet p
 Allowed workflows include recipient search, price queries, marketplace reads, and supported purchase requests. Profile, private history, asset management, sessions, anonymous-number account operations, and withdrawals are blocked.
 
 > [!IMPORTANT]
-> `wallet_auth` is a capability restriction, not a promise of verification-free access.
-> Fragment may still require identity verification.
-> `nokyc_mode` remains only a compatibility alias.
+> `wallet_auth` restricts access to shared-wallet account state. The shared wallet is never selected as the payer.
+> `nokyc_mode` remains only a compatibility alias; the SDK has no separate KYC workflow.
 
 ## Payment execution is a separate choice
 
@@ -88,6 +87,17 @@ For external signing, supply the real signer's TON Connect account. Do not use t
 | `usdc_pol` | Polygon | USDC |
 
 EVM methods return invoices. The SDK does not broadcast EVM transactions.
+
+## Migrating to 14.1.0
+
+| Previous API | Version 14.1.0 |
+|:--|:--|
+| `/my/profile` | `get_profile()` reads the full main-page header |
+| `ProfileInfo.identity_verified`, `wallet_verified` | Removed; the current page does not expose these fields |
+| Profile username | Empty string because the current header does not expose it |
+| Dedicated `VerificationError` | Import alias of `FragmentAPIError`; catch ordinary API errors |
+| Stars giveaway search with package fields | Only `query` is sent; package and winner validation remains local |
+| Tonviewer-only wallet parsing | Current `gram.org/address/` links and legacy Tonviewer links are supported |
 
 ## Migrating to 14.0.0
 
@@ -123,6 +133,16 @@ Preserve `~/.fragment-api` or configure persistent payment storage, keep the ori
 
 Supported compatibility names include `ConfigError`, `topup_gram`, `topup_ton`, `gram` payment aliases, `ton_price`, `ton_rate`, and `NoKycBatchResult`.
 
+## Release 14.1.0
+
+- Remove KYC-specific error classification and obsolete verification fields.
+- Read account details from the full page header after removal of `/my/profile`.
+- Update Stars giveaway recipient search to the current frontend payload.
+- Restore owner and history wallet parsing for Gram explorer links.
+- Validate five native invoice preparation flows without signing or paying.
+
+Live checks on November 2, 2026 returned request IDs and unsigned transactions for Stars, Premium, both giveaway types, and Ads top-ups without a KYC challenge in the tested session. The account's earlier verification status is unknown. Withdrawals and asset mutations were not exercised. These observations do not establish site-wide policy.
+
 ## Release 14.0.0
 
 - Batches validate and prepare all invoices before a single wallet submission; capacity/preparation failures send nothing.
@@ -147,4 +167,4 @@ This is an unofficial project, not an official Fragment or Telegram API.
 
 ---
 
-[Repository](https://github.com/S1qwy/fragment-api-py) · [Examples](Examples) · [Issues](https://github.com/S1qwy/fragment-api-py/issues) · [Telegram](https://t.me/fragment_api_lib)
+[Repository](https://github.com/S1qwy/fragment-api-py) · [Examples](Examples) · [Issues](https://github.com/S1qwy/fragment-api-py/issues)

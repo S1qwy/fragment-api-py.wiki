@@ -1,7 +1,7 @@
 # Payment Batches and Recovery
 
 > [!NOTE]
-> This page describes version 14.0.0. Integrators upgrading from version 13
+> This page describes version 14.1.0, retaining the payment contract introduced in 14.0.0. Integrators upgrading from version 13
 > should read the [migration notes](Home#migrating-to-1400).
 
 [Home](Home) / [Purchases and Giveaways](Purchases-and-Giveaways) / Payment Batches and Recovery

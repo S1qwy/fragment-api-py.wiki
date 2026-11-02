@@ -1,6 +1,6 @@
 # Marketplace and Search
 
-**14.0.0 / Discovery**
+**14.1.0 / Discovery**
 
 [Home](Home) / Marketplace and Search / [Asset Management](Asset-Management)
 
@@ -18,7 +18,9 @@
 
 These methods return `RecipientInfo` or `None` when no matching recipient is resolved.
 
-Authentication, verification, minimum purchase, and other application failures are not equivalent to “recipient not found” and may raise exceptions.
+Authentication, minimum purchase, and other application failures are not equivalent to “recipient not found” and may raise exceptions. Stars giveaway recipient search sends only `query`, matching the current frontend; package and winner arguments are still validated locally.
+
+Owner and bid/ownership/offer history parsers recognize both current `gram.org/address/` links and legacy Tonviewer wallet links.
 
 ## Search methods
 
