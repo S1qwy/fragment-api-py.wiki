@@ -5,12 +5,12 @@
 <h1 align="center">Fragment API Python</h1>
 
 <p align="center">
-  <strong>Documentation / 14.1.1</strong><br>
+  <strong>Documentation / 14.2.0</strong><br>
   Authentication, payments, marketplace data, and account operations.
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.1.1-0098EA?style=flat-square" alt="SDK 14.1.1"></a>
+  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.2.0-0098EA?style=flat-square" alt="SDK 14.2.0"></a>
   <a href="https://github.com/S1qwy/fragment-api-py/tree/main/examples"><img src="https://img.shields.io/badge/Examples-Source-182C44?style=flat-square" alt="Example source"></a>
 </p>
 
@@ -72,8 +72,6 @@ For external signing, supply your cookie session and the real signer's TON Conne
 
 | Methods | Network | Asset |
 |:--|:--|:--|
-| `ton`, `gram` | TON | TON |
-| `usdt_ton`, `usdt_gram` | TON | USDT |
 | `usdt_eth` | Ethereum | USDT |
 | `usdt_pol` | Polygon | USDT |
 | `usdc_eth` | Ethereum | USDC |
@@ -81,6 +79,12 @@ For external signing, supply your cookie session and the real signer's TON Conne
 | `usdc_pol` | Polygon | USDC |
 
 EVM methods return invoices. The SDK does not broadcast EVM transactions.
+
+## Migrating to 14.2.0
+
+Use `purchase("stars", username, amount)`, `purchase("premium", username, months=3)`, and `purchase("ton", username, amount)`. Batch remains available through `purchase([...])`. Separate purchase methods and function-style operation adapters are removed.
+
+External payments return `ExternalPaymentResult` containing `ExternalInvoice`. The old EVM class names/modules and error aliases have been removed. For USDT TRON select `usdt_tron`; the SDK returns an unpaid external invoice and does not broadcast TRC-20 transfers. Use canonical `ton` / `usdt_ton` method names, not `gram` aliases. Use `get_sessions`, not `list_sessions`.
 
 ## Migrating to 14.1.1
 
@@ -133,7 +137,7 @@ Preserve `~/.fragment-api` or configure persistent payment storage, keep the ori
 | Float and boolean quantities are accepted | Integer inputs are strict |
 | Shared session can manage an account | Account operations are blocked |
 
-Supported compatibility names include `ConfigError`, `topup_gram`, `topup_ton`, `gram` payment aliases, `ton_price`, `ton_rate`.
+Supported compatibility names include `ConfigError`, `purchase("ton", ...)`, `purchase("ton", ...)`, `gram` payment aliases, `ton_price`, `ton_rate`.
 
 ## Release 14.1.1
 

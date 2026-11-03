@@ -1,6 +1,6 @@
 # Data Models
 
-**14.1.1 / Typed results**
+**14.2.0 / Typed results**
 
 [Home](Home) / Data Models / [Exceptions and Limits](Exceptions-and-Limits)
 
@@ -96,11 +96,11 @@ Do not reconstruct payment messages from the diagnostic `raw` field and accident
 
 ## EVM invoices
 
-### EvmPaymentResult
+### ExternalPaymentResult
 
 `item_kind`, `target`, `amount`, `payment_method`, `invoice`.
 
-### EvmInvoice
+### ExternalInvoice
 
 | Group | Fields |
 |:--|:--|

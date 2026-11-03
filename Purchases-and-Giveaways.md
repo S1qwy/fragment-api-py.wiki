@@ -1,6 +1,6 @@
 # Purchases and Giveaways
 
-**14.1.1 / Payments**
+**14.2.0 / Payments**
 
 [Client and Authentication](Client-and-Authentication) / Purchases and Giveaways / [Marketplace](Marketplace-and-Search)
 
@@ -11,7 +11,7 @@
 | Result | Meaning | Next step |
 |:--|:--|:--|
 | `PreparedTransaction` | Unsigned TON messages | Review, sign, and broadcast externally |
-| `EvmPaymentResult` | External EVM invoice | Pay using a separately implemented EVM workflow |
+| `ExternalPaymentResult` | External EVM invoice | Pay using a separately implemented EVM workflow |
 | Purchase or giveaway receipt, `confirmed=False` | Broadcast returned, fulfillment not established | Reconcile the original request |
 | Receipt, `confirmed=True` | Purchase polling observed Fragment completion | Record the service receipt |
 | `BroadcastUncertainError` | Broadcast outcome unknown | Stop; do not create a replacement payment automatically |
@@ -36,10 +36,10 @@ This method uses only your configured wallet seed and provider key.
 
 | Method | Parameters | Result |
 |:--|:--|:--|
-| `purchase_stars` | `username`, `amount`, `show_sender=True`, `payment_method="gram"` | Purchase receipt, prepared transaction, or EVM invoice |
-| `purchase_premium` | `username`, `months`, `show_sender=True`, `payment_method="gram"` | Purchase receipt, prepared transaction, or EVM invoice |
-| `topup_gram` | `username`, `amount`, `show_sender=True` | Native TON receipt or preparation |
-| `topup_ton` | Same as `topup_gram` | Compatibility alias |
+| `purchase("stars", ...)` | `username`, `amount`, `show_sender=True`, `payment_method="gram"` | Purchase receipt, prepared transaction, or EVM invoice |
+| `purchase("premium", ...)` | `username`, `months`, `show_sender=True`, `payment_method="gram"` | Purchase receipt, prepared transaction, or EVM invoice |
+| `purchase("ton", ...)` | `username`, `amount`, `show_sender=True` | Native TON receipt or preparation |
+| `purchase("ton", ...)` | Same as `purchase("ton", ...)` | Compatibility alias |
 
 `purchase` dispatches a type string, dictionary, `PurchaseItem`, or list of items.
 

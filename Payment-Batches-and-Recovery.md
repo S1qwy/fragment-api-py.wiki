@@ -6,7 +6,7 @@
 
 [Home](Home) / [Purchases and Giveaways](Purchases-and-Giveaways) / Payment Batches and Recovery
 
-`batch_purchase(items)` and `purchase(items)` prepare every invoice, combine
+`purchase(items)` and `purchase(items)` prepare every invoice, combine
 their messages, and broadcast **one signed wallet message**. The SDK does not
 silently split a batch into several transactions. This is one wallet submission;
 downstream contract execution and Fragment fulfillment are not an all-or-nothing

@@ -1,6 +1,6 @@
 # Exceptions and Limits
 
-**14.1.1 / Reliability**
+**14.2.0 / Reliability**
 
 [Home](Home) / Exceptions and Limits / [Examples](Examples)
 
@@ -30,7 +30,6 @@ All library exceptions inherit from `FragmentError`.
 | `AlreadySubscribedError` | `FragmentAPIError` | Recipient already has Premium |
 | `AnonymousNumberError` | `FragmentAPIError` | Number operation failure |
 | `PaidMessageLimitError` | `FragmentAPIError` | Recipient minimum Stars requirement |
-| `VerificationError` | Alias of `FragmentAPIError` | Compatibility import; no separate verification exception or workflow |
 | `ParseError` | `FragmentAPIError` | Unexpected response or payload format |
 | `TransactionError` | `FragmentAPIError` | Preparation or transaction failure |
 | `BroadcastUncertainError` | `TransactionError` | Broadcast outcome cannot be established |

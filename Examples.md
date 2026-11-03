@@ -1,6 +1,6 @@
 # Examples
 
-**14.1.1 / Executable workflows**
+**14.2.0 / Executable workflows**
 
 [Home](Home) / Examples
 
@@ -67,7 +67,7 @@ Batches use one wallet submission for both ordinary and highload wallets. Highlo
 | File | Actions | How it works |
 |:--|:--|:--|
 | [external_signing.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/external_signing.py) | `prepare`, `confirm` | Exports the complete unsigned TON message list and separately reports an already broadcast signed BOC |
-| [evm_payment_automation.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/evm_payment_automation.py) | `ethereum`, `base`, `polygon` | Requests EVM invoices and displays exact raw token amounts for an external integration |
+| [external_payment_automation.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/external_payment_automation.py) | `ethereum`, `base`, `polygon` | Requests EVM invoices and displays exact raw token amounts for an external integration |
 
 The historical EVM example filename is retained, but the updated example deliberately does not broadcast EVM transactions.
 
@@ -131,7 +131,6 @@ Withdrawal approval hashes and opaque state belong to the original approval flow
 |:--|:--|:--|
 | [raw_api_calls.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/raw_api_calls.py) | `search`, `prices`, `confirm` | Demonstrates raw response handling and original-session BOC reporting |
 | [error_handling.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/error_handling.py) | `validation`, `restrictions`, `purchase` | Separates local validation, capability restrictions, wallet failures, and broadcast uncertainty |
-| [backward_compatibility.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/backward_compatibility.py) | `aliases` | Checks retained names and properties without network access |
 | [logging_setup.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/logging_setup.py) | `console`, `library` | Configures logging without claiming automatic HTTP tracing |
 
 Do not retain an example named `logging.py` beside these scripts. It can shadow Python's standard logging module.
