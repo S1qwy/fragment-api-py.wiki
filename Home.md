@@ -5,12 +5,12 @@
 <h1 align="center">Fragment API Python</h1>
 
 <p align="center">
-  <strong>Documentation / 14.3.0</strong><br>
+  <strong>Documentation / 14.3.1</strong><br>
   Authentication, payments, marketplace data, and account operations.
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.3.0-0098EA?style=flat-square" alt="SDK 14.3.0"></a>
+  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.3.1-0098EA?style=flat-square" alt="SDK 14.3.1"></a>
   <a href="https://github.com/S1qwy/fragment-api-py/tree/main/examples"><img src="https://img.shields.io/badge/Examples-Source-182C44?style=flat-square" alt="Example source"></a>
 </p>
 

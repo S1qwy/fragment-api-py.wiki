@@ -1,6 +1,6 @@
 # Client and Authentication
 
-**14.3.0 / Integration**
+**14.3.1 / Integration**
 
 [Home](Home) / Client and Authentication / [Next: Purchases](Purchases-and-Giveaways)
 
@@ -22,13 +22,14 @@
 | `session_storage` | `None` | Optional user-session persistence backend |
 | `session_id` | `None` | Persistence identifier |
 | `auto_refresh_cookies` | `False` | Refresh proof after supported session-expiration responses |
+| `mnemonic_type` | Wallet-dependent | `ton` or `multichain`; defaults to BIP-39 for WalletTg, TON otherwise |
 | `sender_account` | `None` | Complete external signer's TON Connect account |
 | `gas_reserve_nanoton` | `50_000_000` | Native balance reserve used during preflight |
 | `confirmation_timeout` | `60.0` | Purchase fulfillment polling window |
 | `payment_storage` | `SQLitePaymentStorage()` | Durable automatic-payment journal |
 | `wallet_lock_factory` | Local OS file lock | Callable receiving canonical payer address and returning an async context manager |
 
-The parameters beginning with `sender_account` are keyword-only.
+The parameters beginning with `mnemonic_type` are keyword-only.
 
 The proxy setting is passed to Fragment and authentication sessions. The current blockchain-provider factory does not forward this proxy setting to `tonutils`.
 
@@ -48,7 +49,7 @@ The installed `tonutils` version must expose the required wallet classes and tra
 
 ## Mnemonics
 
-The validator accepts 12-, 18-, and 24-word phrases that pass basic TON mnemonic validation.
+The validator checks words and checksum for the selected mnemonic scheme. Ordinary wallets support 12/15/18/21/24 words; WalletTg supports 12 or 24, including rotated two-half BIP-39 phrases. `mnemonic_type` is `ton` or `multichain`, defaulting to multichain for WalletTg and TON otherwise. The same scheme is passed through derivation, TON proof, balances and signing.
 
 A phrase with the correct word count is not necessarily valid. Placeholder words in old examples are not usable wallet credentials.
 
@@ -204,3 +205,7 @@ The client owns one reusable HTTP session, created lazily. Closing is idempotent
 ---
 
 [Home](Home) · [Purchases and Giveaways](Purchases-and-Giveaways) · [Examples](Examples)
+
+## Account session actions in 14.3.1
+
+`link_wallet()` calls `linkWallet` on `/my/profile` using your existing connected-wallet cookie, without signing or automatic wallet connection. `disconnect_wallet()` calls `tonLogOut`, removes the wallet token locally and persists remaining account cookies. `logout()` calls `logOut`, clears the live/client cookies and deletes the stored session. Errors preserve local credentials; a successful response is required before cleanup.
