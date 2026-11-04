@@ -1,6 +1,6 @@
 # Marketplace and Search
 
-**14.2.0 / Discovery**
+**14.3.0 / Discovery**
 
 [Home](Home) / Marketplace and Search / [Asset Management](Asset-Management)
 

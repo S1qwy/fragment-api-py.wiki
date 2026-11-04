@@ -1,6 +1,6 @@
 # Data Models
 
-**14.2.0 / Typed results**
+**14.3.0 / Typed results**
 
 [Home](Home) / Data Models / [Exceptions and Limits](Exceptions-and-Limits)
 
@@ -168,13 +168,13 @@ Input fields:
 | Model | Important fields |
 |:--|:--|
 | `WalletInfo` | `address`, `state`, `gram_balance`, `usdt_balance`, `balance_nanoton` |
-| `ProfileInfo` | `name`, `username`, `photo_url`, `wallet_address`, `wallet_label` |
+| `ProfileInfo` | `name`, `username`, `photo_url`, `wallet_address`, `wallet_label`, `identity_verified`, `wallet_verified` |
 | `RecipientInfo` | `recipient`, `name`, `photo_url`, `myself` |
 | `SessionInfo` | `session_id`, `device`, `location`, `date`, `is_current` |
 | `LoginCodeResult` | `number`, `code`, `active_sessions` |
 | `TerminateSessionsResult` | `number`, `message` |
 
-`ProfileInfo` is read from the full page header. `username` is an empty string when unavailable; `photo_url`, `wallet_address`, and `wallet_label` may be `None`. The obsolete `identity_verified` and `wallet_verified` fields were removed in 14.1.0.
+`ProfileInfo` is read from `/my/profile`. `username` is empty only when unavailable. `photo_url`, `wallet_address`, and `wallet_label` may be `None`. `identity_verified` and `wallet_verified` describe the separate account and wallet badges.
 
 `WalletInfo.usdt_balance` may be `None`.
 
@@ -286,3 +286,5 @@ This structure is used by NFT, Stars, and Ads withdrawal subclasses.
 ---
 
 [Purchases and Giveaways](Purchases-and-Giveaways) · [Exceptions and Limits](Exceptions-and-Limits) · [Examples](Examples)
+
+In 14.3.0 the restored profile page exposes `username` and separate `identity_verified` / `wallet_verified` booleans. These override the historical 14.1 profile limitations.

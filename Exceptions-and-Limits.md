@@ -1,6 +1,6 @@
 # Exceptions and Limits
 
-**14.2.0 / Reliability**
+**14.3.0 / Reliability**
 
 [Home](Home) / Exceptions and Limits / [Examples](Examples)
 
@@ -165,3 +165,7 @@ For a payment issue, do not repeat the payment merely to generate another log.
 ---
 
 [Issue tracker](https://github.com/S1qwy/fragment-api-py/issues) · [Error-handling example](https://github.com/S1qwy/fragment-api-py/blob/main/examples/error_handling.py) · [Payment lifecycle](Purchases-and-Giveaways)
+
+## Monetization KYC in 14.3.0
+
+`KycRequiredError` is a `FragmentAPIError` raised when Stars/Ads revenue withdrawal initialization or confirmation returns `need_verify`. Check `get_profile()` for account and wallet verification; complete verification on Fragment. Other purchases and giveaways do not require a verified profile.

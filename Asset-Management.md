@@ -1,6 +1,6 @@
 # Asset Management
 
-**14.2.0 / User-owned operations**
+**14.3.0 / User-owned operations**
 
 [Home](Home) / Asset Management / [Data Models](Data-Models)
 
@@ -19,18 +19,18 @@
 | Withdrawal initialization and confirmation | Cookie mode and a constructible destination account |
 | Assignment and subscriptions | Cookie mode; additional payment requirements may apply |
 
-Server-side ownership and authorization checks still apply. The SDK has no separate KYC workflow.
+Server-side ownership and authorization checks still apply. Monetization withdrawals raise `KycRequiredError` when Fragment requests verification.
 
 ## Profile and inventory
 
 | Method | Purpose |
 |:--|:--|
-| `get_profile()` | Telegram name/photo and connected-wallet information from the main-page header |
+| `get_profile()` | Account and wallet details with verification badges from `/my/profile` |
 | `get_my_assets(item_type="usernames")` | Owned assets |
 | `get_my_bids(item_type="usernames", sort="desc")` | Account bid history |
 | `get_assign_accounts(item_type, slug)` | Telegram assignment destinations |
 
-`get_profile()` no longer requests `/my/profile`. Its `username` is empty because the current header does not expose it. The obsolete verification fields were removed; see [Data Models](Data-Models).
+`get_profile()` reads the restored `/my/profile`, including username and the separate `identity_verified` / `wallet_verified` flags; see [Data Models](Data-Models).
 
 Inventory categories are `usernames`, `numbers`, and `gifts`.
 
@@ -166,3 +166,7 @@ They require the same user-owned cookies as other Fragment HTTP operations. See 
 ---
 
 **Examples:** [Marketplace management](https://github.com/S1qwy/fragment-api-py/blob/main/examples/marketplace_bids_and_auctions.py) · [NFTs and withdrawals](https://github.com/S1qwy/fragment-api-py/blob/main/examples/nft_transfers_and_withdrawals.py) · [Anonymous numbers](https://github.com/S1qwy/fragment-api-py/blob/main/examples/anonymous_numbers.py)
+
+## Monetization KYC in 14.3.0
+
+`KycRequiredError` is a `FragmentAPIError` raised when Stars/Ads revenue withdrawal initialization or confirmation returns `need_verify`. Check `get_profile()` for account and wallet verification; complete verification on Fragment. Other purchases and giveaways do not require a verified profile.

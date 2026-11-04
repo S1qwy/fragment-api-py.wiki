@@ -5,12 +5,12 @@
 <h1 align="center">Fragment API Python</h1>
 
 <p align="center">
-  <strong>Documentation / 14.2.0</strong><br>
+  <strong>Documentation / 14.3.0</strong><br>
   Authentication, payments, marketplace data, and account operations.
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.2.0-0098EA?style=flat-square" alt="SDK 14.2.0"></a>
+  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.3.0-0098EA?style=flat-square" alt="SDK 14.3.0"></a>
   <a href="https://github.com/S1qwy/fragment-api-py/tree/main/examples"><img src="https://img.shields.io/badge/Examples-Source-182C44?style=flat-square" alt="Example source"></a>
 </p>
 
@@ -79,6 +79,12 @@ For external signing, supply your cookie session and the real signer's TON Conne
 | `usdc_pol` | Polygon | USDC |
 
 EVM methods return invoices. The SDK does not broadcast EVM transactions.
+
+## Changes in 14.3.0
+
+`get_profile()` reads the restored `/my/profile` page, including username and separate identity/wallet verification badges. `ProfileInfo.identity_verified` and `wallet_verified` are restored.
+
+Stars and Ads monetization withdrawal methods raise `KycRequiredError` if the server returns `need_verify`. Complete KYC on Fragment; the SDK does not perform verification or automatically confirm/retry a withdrawal. Purchases and giveaways are not blocked by profile status.
 
 ## Migrating to 14.2.0
 
