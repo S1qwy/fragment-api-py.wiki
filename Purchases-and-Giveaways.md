@@ -1,6 +1,6 @@
 # Purchases and Giveaways
 
-**14.3.1 / Payments**
+**14.3.2 / Payments**
 
 [Client and Authentication](Client-and-Authentication) / Purchases and Giveaways / [Marketplace](Marketplace-and-Search)
 

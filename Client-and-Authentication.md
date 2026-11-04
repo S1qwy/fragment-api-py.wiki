@@ -1,6 +1,6 @@
 # Client and Authentication
 
-**14.3.1 / Integration**
+**14.3.2 / Integration**
 
 [Home](Home) / Client and Authentication / [Next: Purchases](Purchases-and-Giveaways)
 

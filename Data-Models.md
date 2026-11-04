@@ -1,6 +1,6 @@
 # Data Models
 
-**14.3.1 / Typed results**
+**14.3.2 / Typed results**
 
 [Home](Home) / Data Models / [Exceptions and Limits](Exceptions-and-Limits)
 
@@ -288,3 +288,5 @@ This structure is used by NFT, Stars, and Ads withdrawal subclasses.
 [Purchases and Giveaways](Purchases-and-Giveaways) · [Exceptions and Limits](Exceptions-and-Limits) · [Examples](Examples)
 
 In 14.3.0 the restored profile page exposes `username` and separate `identity_verified` / `wallet_verified` booleans. These override the historical 14.1 profile limitations.
+
+`WithdrawalInfo` is a frozen, read-only revenue-link snapshot. `WithdrawalRequest` preserves that snapshot, destination, server confirmation message/hash and `confirmation_required`. Unknown amount/currency/source and KYC status remain `None`. Hidden repr fields are still included in serialization.
