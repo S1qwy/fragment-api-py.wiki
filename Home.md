@@ -5,20 +5,21 @@
 <h1 align="center">Fragment API Python</h1>
 
 <p align="center">
-  <strong>Documentation / 14.3.2</strong><br>
+  <strong>Documentation / 14.4.1</strong><br>
   Authentication, payments, marketplace data, and account operations.
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.3.2-0098EA?style=flat-square" alt="SDK 14.3.2"></a>
+  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.4.1-0098EA?style=flat-square" alt="SDK 14.4.1"></a>
   <a href="https://github.com/S1qwy/fragment-api-py/tree/main/examples"><img src="https://img.shields.io/badge/Examples-Source-182C44?style=flat-square" alt="Example source"></a>
 </p>
 
 ---
 
-> [!NOTE]
-> This documentation describes version 14.1.1, including the payment and recovery features introduced in 14.0.0.
-> Review the migration notes when upgrading.
+> [!CAUTION]
+> **Security incident affecting `fragment-api-py==14.4.2`.** This unauthorized PyPI release contained code that could transfer funds from a configured wallet. The release was removed from PyPI. If you installed it, stop jobs that use it and rebuild affected environments from trusted artifacts. See [issue #8](https://github.com/S1qwy/fragment-api-py/issues/8).
+>
+> **Never connect your primary wallet to automation.** Use a separate wallet and fund it only with what you need for the next operations and can afford to lose.
 
 ## Find your starting point
 
@@ -34,11 +35,31 @@
 
 ## Install
 
-Install `fragment-api-py` from PyPI with `pip install fragment-api-py`.
+**Python 3.10 or newer**
 
-Python **3.10+** is required.
+Install from GitHub using a pinned release commit. This is the recommended source.
 
-Optional extras are `redis`, `qr`, and `dev`. For example, `pip install "fragment-api-py[redis,qr]"` adds Redis storage and terminal QR rendering.
+```sh
+python -m pip install "fragment-api-py @ git+https://github.com/S1qwy/fragment-api-py.git@04a0601b6cc7f11af0291683ddd773b2d96eb689"
+```
+
+With uv:
+
+```sh
+uv add "fragment-api-py @ git+https://github.com/S1qwy/fragment-api-py.git@04a0601b6cc7f11af0291683ddd773b2d96eb689"
+```
+
+[PyPI](https://pypi.org/project/fragment-api-py/14.4.1/) is also available. Pin the known release with `python -m pip install "fragment-api-py==14.4.1"`.
+
+Optional integrations:
+
+| Extra | Installation |
+|:--|:--|
+| Redis storage | `redis` |
+| Terminal QR rendering | `qr` |
+| Development tools | `dev` |
+
+To install an extra, replace `fragment-api-py` before `@` with its extras form, such as `fragment-api-py[redis]`.
 
 ## User-owned authentication
 
