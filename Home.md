@@ -1,7 +1,8 @@
-<h1 align="center">
-  <img src="https://raw.githubusercontent.com/S1qwy/fragment-api-py/main/assets/fragment-diamond-webgl.gif" width="72" height="72" alt=""><br>
-  Fragment API Python
-</h1>
+<p align="center">
+  <img src="https://fragment.com/img/fragment_icon.svg" width="80" alt="Fragment">
+</p>
+
+<h1 align="center">Fragment API Python</h1>
 
 <p align="center">
   <strong>Documentation / 14.5.0</strong><br>
