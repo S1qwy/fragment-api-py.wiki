@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/S1qwy/fragment-api-py/main/assets/fragment-diamond-spin.gif" width="20" height="20" alt=""> <strong>Fragment API Python</strong>
+  <img src="https://raw.githubusercontent.com/S1qwy/fragment-api-py/main/assets/fragment-diamond-webgl.gif" width="20" height="20" alt=""> <strong>Fragment API Python</strong>
 </p>
 
 [![SDK v14.5.0](https://img.shields.io/badge/SDK-v14.5.0-0098EA?style=flat-square)](https://github.com/S1qwy/fragment-api-py/releases/tag/v14.5.0)
