@@ -1,7 +1,7 @@
 ---
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/S1qwy/fragment-api-py/main/assets/fragment-diamond.svg" width="28" height="28" alt="Fragment diamond"><br>
+  <img src="https://raw.githubusercontent.com/S1qwy/fragment-api-py/main/assets/fragment-diamond.webp" width="28" height="28" alt="Fragment diamond"><br>
   <strong>Fragment API Python</strong> · <a href="https://github.com/S1qwy/fragment-api-py/releases/tag/v14.5.0">v14.5.0</a><br>
   <a href="https://github.com/S1qwy/fragment-api-py/wiki">Documentation</a> · <a href="https://github.com/S1qwy/fragment-api-py/wiki/Migrations">Migrations</a> · <a href="https://github.com/S1qwy/fragment-api-py/tree/v14.5.0/examples">Examples</a> · <a href="https://github.com/S1qwy/fragment-api-py/issues">Issues</a>
 </p>

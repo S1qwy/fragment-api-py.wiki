@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/S1qwy/fragment-api-py/main/assets/fragment-diamond.svg" width="56" height="56" alt="Fragment diamond"><br>
+  <img src="https://raw.githubusercontent.com/S1qwy/fragment-api-py/main/assets/fragment-diamond.webp" width="56" height="56" alt="Fragment diamond"><br>
   <strong>Fragment API Python</strong>
 </p>
 
