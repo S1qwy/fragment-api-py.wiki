@@ -1,4 +1,7 @@
-## 💎 Fragment API Python
+<p align="center">
+  <img src="https://raw.githubusercontent.com/S1qwy/fragment-api-py/main/assets/fragment-diamond.svg" width="56" height="56" alt="Fragment diamond"><br>
+  <strong>Fragment API Python</strong>
+</p>
 
 [![SDK v14.5.0](https://img.shields.io/badge/SDK-v14.5.0-0098EA?style=flat-square)](https://github.com/S1qwy/fragment-api-py/releases/tag/v14.5.0)
 
