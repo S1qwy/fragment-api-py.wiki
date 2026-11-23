@@ -38,12 +38,10 @@ This method uses only your configured wallet seed and provider key.
 |:--|:--|:--|
 | `purchase("stars", ...)` | `username`, `amount`, `show_sender=True`, `payment_method="gram"` | Purchase receipt, prepared transaction, or EVM invoice |
 | `purchase("premium", ...)` | `username`, `months`, `show_sender=True`, `payment_method="gram"` | Purchase receipt, prepared transaction, or EVM invoice |
-| `purchase("ton", ...)` | `username`, `amount`, `show_sender=True` | Native TON receipt or preparation |
-| `purchase("ton", ...)` | Same as `purchase("ton", ...)` | Compatibility alias |
 
 `purchase` dispatches a type string, dictionary, `PurchaseItem`, or list of items.
 
-Accepted purchase types are `stars`, `premium`, `gram`, and `ton`. The latter two select Ads top-up.
+Accepted purchase types are `stars` and `premium`. Gram Earnings top-ups have been removed. See [Migrations](Migrations).
 
 For dictionary and model inputs, select the payment method through the method argument. `PurchaseItem` does not contain a per-item payment-method field.
 
@@ -51,7 +49,6 @@ For dictionary and model inputs, select the payment method through the method ar
 
 - Stars: 50 through 10,000,000.
 - Premium: 3, 6, or 12 months.
-- Ads top-up: 1 through 1,000,000,000 whole TON.
 - Boolean values, numeric strings, and floats are not accepted as integer quantities.
 - Recipient inputs support usernames, leading `@`, and public `t.me` links.
 

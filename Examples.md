@@ -85,10 +85,8 @@ The exported unsigned JSON file does not contain or restore the original Fragmen
 
 | File | Actions | How it works |
 |:--|:--|:--|
-| [topup_grams.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/topup_grams.py) | `recipient`, `prepare`, `topup`, `unified` | Shows native TON Ads top-ups and the unified purchase dispatcher |
 | [gateway_and_ads.py](https://github.com/S1qwy/fragment-api-py/blob/main/examples/gateway_and_ads.py) | `quote`, `prepare-gateway`, `gateway`, `ads` | Quotes Gateway credits and recharges explicitly supplied account identifiers |
 
-`topup_grams.py` keeps its historical filename. The native asset is TON.
 
 ## 05 / Marketplace discovery
 

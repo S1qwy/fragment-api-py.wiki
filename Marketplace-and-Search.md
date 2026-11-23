@@ -12,7 +12,6 @@
 |:--|:--|
 | `get_stars_recipient(username)` | — |
 | `get_premium_recipient(username, months=3)` | Three-month context |
-| `get_ads_topup_recipient(username)` | — |
 | `get_giveaway_stars_recipient(channel, winners=1, amount=500)` | Smallest Stars package |
 | `get_giveaway_premium_recipient(channel, winners=1, months=3)` | One three-month subscription |
 

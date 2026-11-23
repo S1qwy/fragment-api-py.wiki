@@ -47,7 +47,7 @@ Fields:
 
 `amount` means Stars, Premium months, or whole TON top-up quantity according to the operation.
 
-`PremiumResult`, `StarsResult`, and `AdsTopupResult` remain public compatibility subclasses. The current single-purchase dispatcher returns `PurchaseResult`.
+`PremiumResult` and `StarsResult` remain public compatibility subclasses. The current single-purchase dispatcher returns `PurchaseResult`.
 
 ### Giveaway results
 
