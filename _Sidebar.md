@@ -1,36 +1,28 @@
-### Fragment API Python
+## 💎 Fragment API Python
 
-**Documentation / 14.3.2**
+[![SDK v14.5.0](https://img.shields.io/badge/SDK-v14.5.0-0098EA?style=flat-square)](https://github.com/S1qwy/fragment-api-py/releases/tag/v14.5.0)
 
----
-
-**START**
+### Get started
 
 - [Overview](Home)
-- [Client and Authentication](Client-and-Authentication)
+- [Authentication & sessions](Client-and-Authentication)
+- [Upgrade & migrations](Migrations)
 
-**WORKFLOWS**
+### Workflows
 
-- [Purchases and Giveaways](Purchases-and-Giveaways)
-- [Payment Batches and Recovery](Payment-Batches-and-Recovery)
-- [Marketplace and Search](Marketplace-and-Search)
-- [Asset Management](Asset-Management)
+- [Purchases & giveaways](Purchases-and-Giveaways)
+- [Batches & payment recovery](Payment-Batches-and-Recovery)
+- [Marketplace & search](Marketplace-and-Search)
+- [Assets & withdrawals](Asset-Management)
 
-**REFERENCE**
+### Reference
 
-- [Data Models](Data-Models)
-- [Exceptions and Limits](Exceptions-and-Limits)
-
-**IMPLEMENTATION**
-
-- [Example Guide](Examples)
-- [Example Source](https://github.com/S1qwy/fragment-api-py/tree/main/examples)
-- [Repository](https://github.com/S1qwy/fragment-api-py)
+- [Data models](Data-Models)
+- [Errors & limits](Exceptions-and-Limits)
+- [Example guide](Examples)
 
 ---
 
-[Report an issue](https://github.com/S1qwy/fragment-api-py/issues)  
+[Source code](https://github.com/S1qwy/fragment-api-py) · [Examples](https://github.com/S1qwy/fragment-api-py/tree/v14.5.0/examples)
 
-Maintained by [S1qwy](https://github.com/S1qwy)
-
-- [Migrations](Migrations)
+[Report an issue](https://github.com/S1qwy/fragment-api-py/issues)
