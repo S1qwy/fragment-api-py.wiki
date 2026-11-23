@@ -5,12 +5,12 @@
 <h1 align="center">Fragment API Python</h1>
 
 <p align="center">
-  <strong>Documentation / 14.4.1</strong><br>
+  <strong>Documentation / 14.5.0</strong><br>
   Authentication, payments, marketplace data, and account operations.
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.4.1-0098EA?style=flat-square" alt="SDK 14.4.1"></a>
+  <a href="https://pypi.org/project/fragment-api-py/"><img src="https://img.shields.io/badge/SDK-14.5.0-0098EA?style=flat-square" alt="SDK 14.5.0"></a>
   <a href="https://github.com/S1qwy/fragment-api-py/tree/main/examples"><img src="https://img.shields.io/badge/Examples-Source-182C44?style=flat-square" alt="Example source"></a>
 </p>
 
@@ -40,16 +40,16 @@
 Install from GitHub using a pinned release commit. This is the recommended source.
 
 ```sh
-python -m pip install "fragment-api-py @ git+https://github.com/S1qwy/fragment-api-py.git@04a0601b6cc7f11af0291683ddd773b2d96eb689"
+python -m pip install "fragment-api-py @ git+https://github.com/S1qwy/fragment-api-py.git@v14.5.0"
 ```
 
 With uv:
 
 ```sh
-uv add "fragment-api-py @ git+https://github.com/S1qwy/fragment-api-py.git@04a0601b6cc7f11af0291683ddd773b2d96eb689"
+uv add "fragment-api-py @ git+https://github.com/S1qwy/fragment-api-py.git@v14.5.0"
 ```
 
-[PyPI](https://pypi.org/project/fragment-api-py/14.4.1/) is also available. Pin the known release with `python -m pip install "fragment-api-py==14.4.1"`.
+[PyPI](https://pypi.org/project/fragment-api-py/14.5.0/) is also available. Pin the known release with `python -m pip install "fragment-api-py==14.5.0"`.
 
 Optional integrations:
 
