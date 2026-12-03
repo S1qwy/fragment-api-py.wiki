@@ -157,3 +157,9 @@ When reporting a parsing issue, include a sanitized HTML fragment and the expect
 ---
 
 **Examples:** [Marketplace search](https://github.com/S1qwy/fragment-api-py/blob/main/examples/search_marketplace.py) · [Item details](https://github.com/S1qwy/fragment-api-py/blob/main/examples/item_details.py) · [Prices](https://github.com/S1qwy/fragment-api-py/blob/main/examples/prices.py)
+
+## Owned assets and gift views
+
+Use `get_my_assets("usernames")`, `get_my_assets("numbers")`, or `get_my_assets("gifts")` for account assets. The SDK follows `getAssetsList` cursors automatically and returns `MyAssetsResult`.
+
+`search_gifts(view="grid")` reads cards and `search_gifts(view="list")` reads table rows. Pass the returned `next_offset` as `offset` for the next page.

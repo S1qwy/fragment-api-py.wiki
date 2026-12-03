@@ -169,3 +169,12 @@ For a payment issue, do not repeat the payment merely to generate another log.
 ## Monetization KYC in 14.3.0
 
 `KycRequiredError` is a `FragmentAPIError` raised when Stars/Ads revenue withdrawal initialization or confirmation returns `need_verify`. Check `get_profile()` for account and wallet verification; complete verification on Fragment. Other purchases and giveaways do not require a verified profile.
+
+## Typed Fragment errors
+
+- `BelowMinimumError` extends `PaidMessageLimitError` and carries `minimum` when the server includes it.
+- `AboveMaximumError` carries `maximum` when known. `AmountError` carries the reported `minimum` and `maximum`.
+- `InvalidPackageError` indicates that Fragment rejected the Stars package.
+- `SessionExpiredError` reports Fragment's request for a connected wallet cookie. `WalletAlreadyLinkedError` reports a wallet linking conflict.
+- `InvoiceExpiredError` extends `TransactionError` and indicates that the payment expired during link preparation or before broadcast.
+- `ServerError` reports an explicit server error. Uncertain broadcasts remain subject to the payment journal and reconciliation flow.

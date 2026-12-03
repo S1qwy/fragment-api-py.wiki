@@ -204,3 +204,24 @@ Do not wrap payment methods in generic retry loops.
 ---
 
 **Examples:** [Stars](https://github.com/S1qwy/fragment-api-py/blob/main/examples/purchase_stars.py) · [Batches](https://github.com/S1qwy/fragment-api-py/blob/main/examples/batch_purchase.py) · [External signing](https://github.com/S1qwy/fragment-api-py/blob/main/examples/external_signing.py) · [Giveaways](https://github.com/S1qwy/fragment-api-py/blob/main/examples/giveaways.py)
+
+## Review before signing
+
+Pass `on_transfer_prepared` when creating a client that broadcasts TON payments. The async callback receives a deep copy of the unsigned `PreparedTransaction`, including message amounts, destinations, and the request ID. Return to allow signing or raise an exception to stop the payment. The SDK checks expiration again after the callback.
+
+```python
+from FragmentAPI import FragmentClient, PreparedTransaction
+
+async def review(payment: PreparedTransaction) -> None:
+    if payment.required_nanoton > 10_000_000_000:
+        raise ValueError("Payment exceeds the spending limit.")
+
+client = FragmentClient(
+    cookies=cookies,
+    seed=seed,
+    api_key=api_key,
+    on_transfer_prepared=review,
+)
+```
+
+The callback runs while the wallet is locked. Avoid making another payment from the same client or wallet inside it. The SDK calls it only when it is about to execute a prepared TON transaction automatically.

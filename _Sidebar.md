@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/S1qwy/fragment-api-py/main/assets/fragment-diamond-webgl.gif" width="16" height="16" align="texttop" alt=""> <strong>Fragment API Python</strong>
 </p>
 
-[![SDK v14.5.0](https://img.shields.io/badge/SDK-v14.5.0-0098EA?style=flat-square)](https://github.com/S1qwy/fragment-api-py/releases/tag/v14.5.0)
+[![SDK v14.6.0](https://img.shields.io/badge/SDK-v14.6.0-0098EA?style=flat-square)](https://github.com/S1qwy/fragment-api-py/releases/tag/v14.6.0)
 
 ### Get started
 
@@ -25,6 +25,6 @@
 
 ---
 
-[Source code](https://github.com/S1qwy/fragment-api-py) · [Examples](https://github.com/S1qwy/fragment-api-py/tree/v14.5.0/examples)
+[Source code](https://github.com/S1qwy/fragment-api-py) · [Examples](https://github.com/S1qwy/fragment-api-py/tree/v14.6.0/examples)
 
 [Report an issue](https://github.com/S1qwy/fragment-api-py/issues)
