@@ -163,3 +163,12 @@ When reporting a parsing issue, include a sanitized HTML fragment and the expect
 Use `get_my_assets("usernames")`, `get_my_assets("numbers")`, or `get_my_assets("gifts")` for account assets. The SDK follows `getAssetsList` cursors automatically and returns `MyAssetsResult`.
 
 `search_gifts(view="grid")` reads cards and `search_gifts(view="list")` reads table rows. Pass the returned `next_offset` as `offset` for the next page.
+
+## Async marketplace iteration
+
+Use `iter_usernames()`, `iter_numbers()`, and `iter_gifts()` to follow marketplace cursors as you consume results. The methods accept the same filters as their `search_*` counterparts and an optional `limit` for the total number of items.
+
+```python
+async for gift in client.iter_gifts(collection="plushpepe", view="list", limit=20):
+    print(gift["slug"])
+```

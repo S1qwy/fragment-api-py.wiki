@@ -167,11 +167,13 @@ The SDK does not accept a `duration_days` argument for these methods.
 
 | Method | Purpose |
 |:--|:--|
-| `recharge_ads(account_id, amount)` | Recharge a specified Ads account |
+| `recharge_ads(account_id, amount, payment_method="ton")` | Recharge a specified Ads account |
 | `get_gateway_price(account_id, credits)` | Quote Gateway credits |
 | `recharge_gateway(account_id, credits)` | Recharge Gateway credits |
 
-These payment flows use native TON and may return prepared transactions when automatic payment is not enabled.
+Ads recharges support GRAM, USDT, and USDC on the payment networks shown above. The `amount` is the requested recharge in GRAM. TON payments may return a prepared transaction. EVM and TRON payments return `ExternalPaymentResult` with an invoice. Gateway recharges use native TON.
+
+Call `get_external_invoice_status(result.invoice)` to read Fragment's latest status for an external invoice. Its `paid` property is true when Fragment reports `confirmed` or `done`. The original `status` field also exposes states such as `underpaid` and `expired`.
 
 Supply the account identifier expected by Fragment. The client does not generally parse arbitrary account URLs into identifiers.
 
