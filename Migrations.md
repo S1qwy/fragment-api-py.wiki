@@ -102,7 +102,7 @@ This is an unofficial project, not an official Fragment or Telegram API.
 
 ---
 
-[Repository](https://github.com/S1qwy/fragment-api-py) · [Examples](Examples) · [Issues](https://github.com/S1qwy/fragment-api-py/issues)
+[Repository](https://github.com/S1qwy/fragment-api-py) · [Examples](Examples) · [Report a vulnerability](https://github.com/S1qwy/fragment-api-py/security/advisories/new)
 
 ## Earlier README release notes
 

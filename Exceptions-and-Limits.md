@@ -164,7 +164,7 @@ For a payment issue, do not repeat the payment merely to generate another log.
 
 ---
 
-[Issue tracker](https://github.com/S1qwy/fragment-api-py/issues) · [Error-handling example](https://github.com/S1qwy/fragment-api-py/blob/main/examples/error_handling.py) · [Payment lifecycle](Purchases-and-Giveaways)
+[Report a vulnerability](https://github.com/S1qwy/fragment-api-py/security/advisories/new) · [Error-handling example](https://github.com/S1qwy/fragment-api-py/blob/main/examples/error_handling.py) · [Payment lifecycle](Purchases-and-Giveaways)
 
 ## Monetization KYC in 14.3.0
 

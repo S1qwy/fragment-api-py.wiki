@@ -27,4 +27,4 @@
 
 [Source code](https://github.com/S1qwy/fragment-api-py) · [Examples](https://github.com/S1qwy/fragment-api-py/tree/v14.6.0/examples)
 
-[Report an issue](https://github.com/S1qwy/fragment-api-py/issues)
+[Report a vulnerability](https://github.com/S1qwy/fragment-api-py/security/advisories/new)

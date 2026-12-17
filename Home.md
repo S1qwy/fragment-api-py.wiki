@@ -17,9 +17,9 @@
 ---
 
 > [!CAUTION]
-> **Security incident affecting `fragment-api-py==14.4.2`.** This unauthorized PyPI release contained code that could transfer funds from a configured wallet. The release was removed from PyPI. If you installed it, stop jobs that use it and rebuild affected environments from trusted artifacts. See [issue #8](https://github.com/S1qwy/fragment-api-py/issues/8).
->
 > **Never connect your primary wallet to automation.** Use a separate wallet and fund it only with what you need for the next operations and can afford to lose.
+
+[Report a vulnerability](https://github.com/S1qwy/fragment-api-py/security/advisories/new) privately through GitHub. See the [security policy](https://github.com/S1qwy/fragment-api-py/security/policy) for what to include.
 
 ## Find your starting point
 

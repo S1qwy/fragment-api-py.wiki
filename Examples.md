@@ -161,4 +161,4 @@ Before turning an example into a service:
 
 ---
 
-[Workspace configuration](https://github.com/S1qwy/fragment-api-py/blob/main/examples/README.md) · [Payment lifecycle](Purchases-and-Giveaways) · [Issue tracker](https://github.com/S1qwy/fragment-api-py/issues)
+[Workspace configuration](https://github.com/S1qwy/fragment-api-py/blob/main/examples/README.md) · [Payment lifecycle](Purchases-and-Giveaways) · [Report a vulnerability](https://github.com/S1qwy/fragment-api-py/security/advisories/new)
